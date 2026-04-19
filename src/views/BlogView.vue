@@ -143,7 +143,7 @@
           </template>
 
           <div class="profile-top">
-            <div class="avatar-circle">袁</div>
+            <div class="avatar-circle">缘</div>
             <div>
               <h3>{{ profile.name }}</h3>
               <p>{{ profile.role }}</p>
@@ -155,6 +155,8 @@
           <div class="profile-meta">
             <span>常驻：{{ profile.city }}</span>
             <span>邮箱：{{ profile.email }}</span>
+            <span>擅长：{{ profile.star }}</span>
+            <span>工作年限：{{ profile.year }}</span>
           </div>
 
           <div class="stats-grid">

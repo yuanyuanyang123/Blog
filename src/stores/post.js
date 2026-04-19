@@ -216,10 +216,12 @@ export const usePostStore = defineStore('post', {
     ],
     profile: {
       name: '缘缘',
-      role: '前端开发者 / 生活记录者',
-      intro: '喜欢把零散的灵感整理成文字，也喜欢把网页做得温柔、清爽、耐看。',
-      city: '上海',
-      email: 'yuanyuan@example.com'
+      role: '前端开发者',
+      intro: '求职意向:前端开发|随时到岗',
+      year:'工作年限:2年前端经验',
+      star:'Vue工程化与业务',
+      city: '北京',
+      email: '3135192405@qq.com'
     },
     loading: false,
     lastLoadedAt: ''
