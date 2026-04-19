@@ -327,16 +327,23 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px;
-  border-radius: 999px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(122, 71, 46, 0.9);
+  border-radius: 16px;
   color: #fffaf4;
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-deep));
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  background: linear-gradient(135deg, #a86745 0%, #7a472e 100%);
+  box-shadow: 0 12px 24px rgba(122, 71, 46, 0.2);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .article-link-button:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  filter: saturate(1.03);
+  box-shadow: 0 16px 28px rgba(122, 71, 46, 0.26);
 }
 
 .project-links {
@@ -473,6 +480,27 @@ a {
   gap: 24px;
 }
 
+.assistant-left-column,
+.assistant-right-column {
+  display: grid;
+  gap: 24px;
+}
+
+.assistant-section {
+  display: grid;
+  gap: 16px;
+}
+
+.assistant-section-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.assistant-enhance-section {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-color);
+}
+
 .assistant-panel .el-card__body {
   display: grid;
   gap: 18px;
@@ -494,6 +522,12 @@ a {
   font-size: 14px;
 }
 
+.assistant-status-text {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
 .assistant-actions,
 .article-action-buttons {
   display: flex;
@@ -503,6 +537,34 @@ a {
 
 .article-actions {
   align-items: flex-start;
+}
+
+.article-action-buttons {
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.article-action-buttons .article-secondary-button.el-button {
+  min-height: 46px;
+  margin: 0;
+  padding: 0 20px;
+  border-color: rgba(154, 91, 60, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 252, 247, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  color: var(--brand-deep);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.article-action-buttons .article-secondary-button.el-button:hover,
+.article-action-buttons .article-secondary-button.el-button:focus-visible {
+  border-color: rgba(154, 91, 60, 0.34);
+  background: rgba(243, 228, 212, 0.6);
+  color: var(--brand-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(93, 52, 34, 0.1);
 }
 
 .config-hint {

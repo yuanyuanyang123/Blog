@@ -4,25 +4,25 @@ import { getPostList } from '@/api/post'
 const blogSeedPosts = [
   {
     id: 1,
-    title: '把生活写成博客，把日常过成作品',
-    summary: '最近重新整理了这个博客项目，给首页加上了更清晰的文章流、侧边栏和归档区，希望它慢慢长成一个真正能记录生活与思考的小站。',
+    title: 'ai构建个人博客的那些事',
+    summary: '最近重新整理了这个博客项目的结构和内容，想把它变成一个更适合记录日常灵感和生活切面的空间，而不是单纯的技术博客了。',
     category: '生活随笔',
     date: '2026-04-18',
     readTime: '5 分钟',
     views: 286,
     tags: ['博客搭建', '日常记录'],
-    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/life-as-writing'
+    yuqueUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tosbt7/lu7lgpr56xk5f3zp'
   },
   {
     id: 2,
-    title: '中文博客首页应该怎么排版更舒服',
-    summary: '一页好的博客首页，不只是文章列表，还需要让读者快速看见作者是谁、最近在写什么、可以从哪些分类继续读下去。',
+    title: '全网最全：小乌龟（TortoiseSVN/TortoiseGit）工具使用方法总结',
+    summary: '全网最全：小乌龟（TortoiseSVN/TortoiseGit）工具使用方法总结，包含安装、基本操作、常见问题解决等内容，适合初学者和有经验的用户参考。',
     category: '设计笔记',
     date: '2026-04-15',
     readTime: '7 分钟',
     views: 412,
     tags: ['界面设计', '博客风格'],
-    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/chinese-blog-layout'
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/156462322?spm=1001.2014.3001.5501'
   },
   {
     id: 3,

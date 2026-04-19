@@ -3,10 +3,10 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>接入 LongCat，帮你快速总结博客文章。</h1>
+        <h1>默认支持手动粘贴正文，也支持语雀抓取后总结。</h1>
         <p class="hero-description">
-          你可以直接选择站内博客文章作为素材，也可以手动粘贴正文内容。
-          页面优先使用 LongCat 平台生成中文总结，未配置时会自动切换到本地演示模式。
+          最推荐的用法仍然是直接粘贴博客正文、摘要或笔记内容，再交给 LongCat 总结。
+          语雀抓取作为可选增强保留，不影响你先直接使用。
         </p>
       </div>
 
@@ -14,6 +14,7 @@
         <span class="hero-highlight-tag">运行状态</span>
         <h2>LongCat 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
+        <p class="assistant-status-text">{{ yuqueRuntimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
           :type="runtimeInfo.mode === 'local' ? 'warning' : 'success'"
@@ -24,114 +25,136 @@
     </section>
 
     <section class="assistant-grid">
-      <el-card shadow="never" class="content-card assistant-panel">
-        <template #header>
-          <div class="card-header">
-            <div>
-              <h2>输入文章内容</h2>
-              <p class="section-subtitle">可以直接选择博客文章，也可以自己粘贴正文</p>
-            </div>
-          </div>
-        </template>
-
-        <div class="assistant-form">
-          <div class="post-picker">
-            <span class="picker-label">选择站内文章</span>
-            <el-select
-              v-model="selectedPostId"
-              placeholder="请选择一篇博客文章"
-              clearable
-              @change="handleSelectPost"
-            >
-              <el-option
-                v-for="post in posts"
-                :key="post.id"
-                :label="post.title"
-                :value="post.id"
-              />
-            </el-select>
-          </div>
-
-          <el-input
-            v-model="articleTitle"
-            placeholder="请输入文章标题"
-          />
-
-          <el-select v-model="summaryStyle" placeholder="请选择总结风格">
-            <el-option label="简洁版" value="concise" />
-            <el-option label="深入版" value="deep" />
-            <el-option label="分享版" value="share" />
-          </el-select>
-
-          <el-input
-            v-model="articleContent"
-            type="textarea"
-            :rows="12"
-            placeholder="请粘贴博客正文、摘要或笔记内容"
-          />
-
-          <div class="assistant-actions">
-            <el-button type="primary" :loading="loading" @click="handleSummarize">
-              开始 LongCat 总结
-            </el-button>
-            <el-button plain @click="handleReset">
-              清空内容
-            </el-button>
-            <a
-              v-if="sourceUrl"
-              :href="sourceUrl"
-              target="_blank"
-              rel="noreferrer"
-              class="project-intro-link"
-            >
-              查看原文
-            </a>
-          </div>
-
-          <p class="config-hint">
-            请在项目根目录配置：
-            `VITE_LONGCAT_API_KEY`
-            可选配置：
-            `VITE_LONGCAT_BASE_URL`
-            和
-            `VITE_LONGCAT_MODEL`
-            。默认基地址为 `https://api.longcat.chat/openai`，
-            默认模型为 `LongCat-Flash-Chat`。
-          </p>
-        </div>
-      </el-card>
-
-      <el-card shadow="never" class="content-card assistant-panel">
-        <template #header>
-          <div class="card-header">
-            <div>
-              <h2>总结结果</h2>
-              <p class="section-subtitle">输出会根据你选择的风格自动生成中文摘要</p>
-            </div>
-          </div>
-        </template>
-
-        <div class="summary-output">
-          <el-empty
-            v-if="!summaryResult"
-            description="还没有生成结果，选择文章或粘贴内容后点击“开始 LongCat 总结”。"
-          />
-
-          <template v-else>
-            <el-alert
-              v-if="usedFallback"
-              title="LongCat 当前不可用或尚未配置，已自动切换为本地演示总结。"
-              type="warning"
-              :closable="false"
-              show-icon
-            />
-
-            <div class="summary-card">
-              <pre>{{ summaryResult }}</pre>
+      <div class="assistant-left-column">
+        <el-card shadow="never" class="content-card assistant-panel assistant-merge-card">
+          <template #header>
+            <div class="card-header">
+              <div>
+                <h2>AI 总结与语雀抓取</h2>
+                <p class="section-subtitle">左侧统一完成正文输入、语雀抓取和总结操作</p>
+              </div>
             </div>
           </template>
-        </div>
-      </el-card>
+
+          <div class="assistant-form">
+            <div class="assistant-section">
+              <h3 class="assistant-section-title">AI 总结输入区</h3>
+
+              <div class="post-picker">
+                <span class="picker-label">选择站内文章</span>
+                <el-select
+                  v-model="selectedPostId"
+                  placeholder="可选：从站内文章中带入标题和摘要"
+                  clearable
+                  @change="handleSelectPost"
+                >
+                  <el-option
+                    v-for="post in posts"
+                    :key="post.id"
+                    :label="post.title"
+                    :value="post.id"
+                  />
+                </el-select>
+              </div>
+
+              <el-input
+                v-model="articleTitle"
+                placeholder="请输入文章标题"
+              />
+
+              <el-select v-model="summaryStyle" placeholder="请选择总结风格">
+                <el-option label="简洁版" value="concise" />
+                <el-option label="深入版" value="deep" />
+                <el-option label="分享版" value="share" />
+              </el-select>
+
+              <el-input
+                v-model="articleContent"
+                type="textarea"
+                :rows="12"
+                placeholder="推荐直接粘贴博客正文、文章摘要、语雀正文或笔记内容"
+              />
+
+              <div class="assistant-actions">
+                <el-button type="primary" :loading="loading" @click="handleSummarize">
+                  开始 LongCat 总结
+                </el-button>
+                <el-button plain @click="handleReset">
+                  清空内容
+                </el-button>
+                <a
+                  v-if="sourceUrl"
+                  :href="sourceUrl"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="project-intro-link"
+                >
+                  查看原文
+                </a>
+              </div>
+            </div>
+
+            <div class="assistant-section assistant-enhance-section">
+              <h3 class="assistant-section-title">语雀抓取增强</h3>
+
+              <div class="post-picker">
+                <span class="picker-label">语雀文档链接</span>
+                <el-input
+                  v-model="yuqueDocUrl"
+                  placeholder="可选：输入语雀文档链接后自动抓取正文"
+                />
+              </div>
+
+              <div class="assistant-actions">
+                <el-button plain :loading="fetchingYuque" @click="handleFetchYuque">
+                  抓取语雀正文
+                </el-button>
+              </div>
+
+              <el-alert
+                title="如果没有语雀 Token，也可以完全跳过这一步，直接在上方粘贴正文使用。"
+                type="info"
+                :closable="false"
+                show-icon
+              />
+            </div>
+          </div>
+        </el-card>
+      </div>
+
+      <div class="assistant-right-column">
+        <el-card shadow="never" class="content-card assistant-panel assistant-result-card">
+          <template #header>
+            <div class="card-header">
+              <div>
+                <h2>总结结果</h2>
+                <p class="section-subtitle">输出会根据你选择的风格自动生成中文摘要</p>
+              </div>
+            </div>
+          </template>
+
+          <div class="summary-output">
+            <el-empty
+              v-if="!summaryResult"
+              description="先在左侧输入正文内容，或抓取语雀正文，再点击“开始 LongCat 总结”即可。"
+            />
+
+            <template v-else>
+              <el-alert
+                v-if="usedFallback"
+                title="LongCat 当前不可用或尚未配置，已自动切换为本地演示总结。"
+                type="warning"
+                :closable="false"
+                show-icon
+              />
+
+              <div class="summary-card">
+                <pre>{{ summaryResult }}</pre>
+              </div>
+            </template>
+          </div>
+        </el-card>
+      </div>
     </section>
   </section>
 </template>
@@ -142,6 +165,7 @@ import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import { summarizeBlogArticle, getAiRuntimeInfo } from '@/api/ai'
+import { fetchYuqueDocByUrl, getYuqueRuntimeInfo } from '@/api/yuque'
 import { usePostStore } from '@/stores/post'
 
 const route = useRoute()
@@ -150,15 +174,18 @@ const postStore = usePostStore()
 const { posts } = storeToRefs(postStore)
 
 const selectedPostId = ref()
+const yuqueDocUrl = ref('')
 const articleTitle = ref('')
 const articleContent = ref('')
 const sourceUrl = ref('')
 const summaryStyle = ref('concise')
 const summaryResult = ref('')
 const loading = ref(false)
+const fetchingYuque = ref(false)
 const usedFallback = ref(false)
 
 const runtimeInfo = getAiRuntimeInfo()
+const yuqueRuntimeInfo = getYuqueRuntimeInfo()
 const runtimeAlert = computed(() => {
   if (runtimeInfo.mode === 'local') {
     return '你可以先体验页面流程，后续把 LongCat API Key 配进去即可切换到真实总结。'
@@ -173,6 +200,7 @@ function fillFromPost(post) {
   }
 
   selectedPostId.value = post.id
+  yuqueDocUrl.value = post.yuqueUrl
   articleTitle.value = post.title
   articleContent.value = [
     `文章分类：${post.category}`,
@@ -189,11 +217,33 @@ function handleSelectPost(postId) {
 
 function handleReset() {
   selectedPostId.value = undefined
+  yuqueDocUrl.value = ''
   articleTitle.value = ''
   articleContent.value = ''
   sourceUrl.value = ''
   summaryResult.value = ''
   usedFallback.value = false
+}
+
+async function handleFetchYuque() {
+  if (!yuqueDocUrl.value.trim()) {
+    ElMessage.warning('请先输入语雀文档链接。')
+    return
+  }
+
+  fetchingYuque.value = true
+
+  try {
+    const result = await fetchYuqueDocByUrl(yuqueDocUrl.value)
+    articleTitle.value = result.title || articleTitle.value
+    articleContent.value = result.bodyText || articleContent.value
+    sourceUrl.value = result.sourceUrl
+    ElMessage.success('语雀正文抓取成功，已自动填入正文内容。')
+  } catch (error) {
+    ElMessage.error(error?.message || '语雀正文抓取失败，请检查链接、Token 或代理配置。')
+  } finally {
+    fetchingYuque.value = false
+  }
 }
 
 async function handleSummarize() {

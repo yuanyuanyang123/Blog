@@ -94,7 +94,7 @@
                     >
                       去语雀阅读全文
                     </a>
-                    <el-button plain @click="goToAiAssistant(post)">
+                    <el-button class="article-secondary-button" plain @click="goToAiAssistant(post)">
                       AI 总结这篇文章
                     </el-button>
                   </div>
