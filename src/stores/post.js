@@ -181,8 +181,9 @@ const blogSeedPosts = [
 ]
 
 function createBlogPosts() {
-  return blogSeedPosts.map((post) => ({
+  return blogSeedPosts.map((post, index) => ({
     ...post,
+    renderId: `post-${post.id}-${index + 1}`,
     tags: [...post.tags]
   }))
 }

@@ -36,7 +36,7 @@
                   </span>
                   <span>最新文章</span>
                 </h2>
-                <p class="section-subtitle">共 {{ articleCount }} 篇内容，持续更新中</p>
+                <p class="section-subtitle">共 {{ articleCount }} 篇内容，当前已展示 {{ displayedCount }} 篇</p>
               </div>
               <div class="header-actions">
                 <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
@@ -55,8 +55,8 @@
 
             <template v-else>
               <article
-                v-for="post in posts"
-                :key="post.id"
+                v-for="post in visiblePosts"
+                :key="post.renderId"
                 class="article-item"
               >
                 <div class="article-meta">
@@ -118,6 +118,14 @@
                   </div>
                 </div>
               </article>
+
+              <div v-if="hasMorePosts" ref="loadMoreTrigger" class="article-load-more">
+                <el-button plain class="action-with-icon" @click="loadMorePosts">
+                  <SiteIcon name="spark" :size="16" class="button-icon" />
+                  <span>加载更多文章</span>
+                </el-button>
+                <p class="article-load-more-text">继续下滑会自动加载下一批内容</p>
+              </div>
             </template>
           </div>
         </el-card>
@@ -210,11 +218,13 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
 import { usePostStore } from '@/stores/post'
+
+const PAGE_SIZE = 6
 
 const router = useRouter()
 const postStore = usePostStore()
@@ -230,8 +240,16 @@ const {
   lastLoadedAt
 } = storeToRefs(postStore)
 
+const visibleCount = ref(PAGE_SIZE)
+const loadMoreTrigger = ref(null)
+
+let loadMoreObserver
+
 const articleCount = computed(() => postStore.articleCount)
 const totalViews = computed(() => postStore.totalViews)
+const visiblePosts = computed(() => posts.value.slice(0, visibleCount.value))
+const displayedCount = computed(() => visiblePosts.value.length)
+const hasMorePosts = computed(() => visibleCount.value < posts.value.length)
 
 function goToAiAssistant(post) {
   router.push({
@@ -242,9 +260,71 @@ function goToAiAssistant(post) {
   })
 }
 
-onMounted(() => {
-  if (!posts.value.length) {
-    postStore.fetchPosts()
+function loadMorePosts() {
+  if (!hasMorePosts.value) {
+    return
   }
+
+  visibleCount.value = Math.min(visibleCount.value + PAGE_SIZE, posts.value.length)
+}
+
+function destroyObserver() {
+  if (loadMoreObserver) {
+    loadMoreObserver.disconnect()
+    loadMoreObserver = undefined
+  }
+}
+
+function setupObserver() {
+  destroyObserver()
+
+  if (!hasMorePosts.value || !loadMoreTrigger.value || typeof IntersectionObserver === 'undefined') {
+    return
+  }
+
+  loadMoreObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) {
+        loadMorePosts()
+      }
+    },
+    {
+      rootMargin: '220px 0px'
+    }
+  )
+
+  loadMoreObserver.observe(loadMoreTrigger.value)
+}
+
+watch(
+  () => posts.value.length,
+  async () => {
+    visibleCount.value = Math.min(PAGE_SIZE, posts.value.length)
+    await nextTick()
+    setupObserver()
+  }
+)
+
+watch(
+  hasMorePosts,
+  async () => {
+    await nextTick()
+    setupObserver()
+  }
+)
+
+onMounted(async () => {
+  if (!posts.value.length) {
+    await postStore.fetchPosts()
+  } else {
+    visibleCount.value = Math.min(PAGE_SIZE, posts.value.length)
+  }
+
+  await nextTick()
+  setupObserver()
+})
+
+onBeforeUnmount(() => {
+  destroyObserver()
 })
 </script>
