@@ -11,7 +11,10 @@
       </div>
 
       <div class="hero-highlight">
-        <span class="hero-highlight-tag">运行状态</span>
+        <span class="hero-highlight-tag title-with-inline-icon">
+          <SiteIcon name="system" :size="14" />
+          <span>运行状态</span>
+        </span>
         <h2>LongCat 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
         <p class="assistant-status-text">{{ yuqueRuntimeInfo.label }}</p>
@@ -31,7 +34,12 @@
           <template #header>
             <div class="card-header">
               <div>
-                <h2>AI 总结与语雀抓取</h2>
+                <h2 class="title-with-icon">
+                  <span class="title-icon-badge">
+                    <SiteIcon name="ai" :size="20" />
+                  </span>
+                  <span>AI 总结与语雀抓取</span>
+                </h2>
                 <p class="section-subtitle">左侧统一完成正文输入、语雀抓取和总结操作</p>
               </div>
             </div>
@@ -39,7 +47,10 @@
 
           <div class="assistant-form">
             <div class="assistant-section">
-              <h3 class="assistant-section-title">AI 总结输入区</h3>
+              <h3 class="assistant-section-title title-with-inline-icon">
+                <SiteIcon name="input" :size="16" />
+                <span>AI 总结输入区</span>
+              </h3>
 
               <div class="post-picker">
                 <span class="picker-label">选择站内文章</span>
@@ -77,26 +88,32 @@
               />
 
               <div class="assistant-actions">
-                <el-button type="primary" :loading="loading" @click="handleSummarize">
-                  开始 LongCat 总结
+                <el-button type="primary" class="action-with-icon" :loading="loading" @click="handleSummarize">
+                  <SiteIcon name="spark" :size="16" class="button-icon" />
+                  <span>开始 LongCat 总结</span>
                 </el-button>
-                <el-button plain @click="handleReset">
-                  清空内容
+                <el-button plain class="action-with-icon" @click="handleReset">
+                  <SiteIcon name="result" :size="16" class="button-icon" />
+                  <span>清空内容</span>
                 </el-button>
                 <a
                   v-if="sourceUrl"
                   :href="sourceUrl"
                   target="_blank"
                   rel="noreferrer"
-                  class="project-intro-link"
+                  class="project-intro-link action-with-icon"
                 >
-                  查看原文
+                  <SiteIcon name="read" :size="16" class="button-icon" />
+                  <span>查看原文</span>
                 </a>
               </div>
             </div>
 
             <div class="assistant-section assistant-enhance-section">
-              <h3 class="assistant-section-title">语雀抓取增强</h3>
+              <h3 class="assistant-section-title title-with-inline-icon">
+                <SiteIcon name="fetch" :size="16" />
+                <span>语雀抓取增强</span>
+              </h3>
 
               <div class="post-picker">
                 <span class="picker-label">语雀文档链接</span>
@@ -107,13 +124,15 @@
               </div>
 
               <div class="assistant-actions">
-                <el-button plain :loading="fetchingYuque" @click="handleFetchYuque">
-                  抓取语雀正文
+                <el-button plain class="action-with-icon" :loading="fetchingYuque" @click="handleFetchYuque">
+                  <SiteIcon name="fetch" :size="16" class="button-icon" />
+                  <span>抓取语雀正文</span>
                 </el-button>
               </div>
 
               <el-alert
                 title="如果没有语雀 Token，也可以完全跳过这一步，直接在上方粘贴正文使用。"
+                class="panel-note-alert"
                 type="info"
                 :closable="false"
                 show-icon
@@ -128,7 +147,12 @@
           <template #header>
             <div class="card-header">
               <div>
-                <h2>总结结果</h2>
+                <h2 class="title-with-icon">
+                  <span class="title-icon-badge">
+                    <SiteIcon name="result" :size="20" />
+                  </span>
+                  <span>总结结果</span>
+                </h2>
                 <p class="section-subtitle">输出会根据你选择的风格自动生成中文摘要</p>
               </div>
             </div>
@@ -144,7 +168,8 @@
               <el-alert
                 v-if="usedFallback"
                 title="LongCat 当前不可用或尚未配置，已自动切换为本地演示总结。"
-                type="warning"
+                class="panel-note-alert"
+                type="info"
                 :closable="false"
                 show-icon
               />
@@ -165,6 +190,7 @@ import { computed, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
+import SiteIcon from '@/components/SiteIcon.vue'
 import { summarizeBlogArticle, getAiRuntimeInfo } from '@/api/ai'
 import { fetchYuqueDocByUrl, getYuqueRuntimeInfo } from '@/api/yuque'
 import { usePostStore } from '@/stores/post'

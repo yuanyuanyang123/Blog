@@ -21,30 +21,162 @@ const blogSeedPosts = [
     date: '2026-04-15',
     readTime: '7 分钟',
     views: 412,
-    tags: ['界面设计', '博客风格'],
+    tags: ['TortoiseSVN', 'TortoiseGit'],
     yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/156462322?spm=1001.2014.3001.5501'
   },
   {
     id: 3,
-    title: '用 Pinia 管理博客站点状态的一个小思路',
-    summary: '把文章、分类、归档和作者信息集中到 store 中管理，首页和详情页都会更容易复用数据结构，后续接接口也更顺手。',
+    title: '将业务逻辑封装在独立的 TypeScript 类中，然后在 Vue 组件中创建实例的好处',
+    summary: '职责分离，降低耦合：将业务逻辑封装在独立的 TypeScript 类中，可以让 Vue 组件专注于视图层的渲染和交互，减少组件内部的复杂度，提高代码的可维护性和可测试性。',
     category: '前端开发',
     date: '2026-04-12',
     readTime: '6 分钟',
     views: 368,
-    tags: ['Pinia', 'Vue3'],
-    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/pinia-blog-store'
+    tags: ['TypeScript', 'Vue3'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/158919398?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
-    title: '写博客这件小事，重要的不是高产而是持续',
-    summary: '有时候一周只写一篇也没关系，只要它真实地记录了当下的想法和生活切面，时间会慢慢帮你积累出独有的表达方式。',
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
     category: '写作感想',
-    date: '2026-04-08',
+    date: '2025-04-08',
     readTime: '4 分钟',
     views: 251,
-    tags: ['写作', '成长'],
-    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/keep-writing'
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+  },
+  {
+    id: 4,
+    title: '在git上修改代码后发现master已经更新怎么办？（Sourcetree）',
+    summary: '在使用 Git 进行协作开发时，有时会遇到修改代码后发现 master 分支已经更新的情况。本文将介绍如何在 Sourcetree 中处理这种情况。',
+    category: '写作感想',
+    date: '2025-04-08',
+    readTime: '4 分钟',
+    views: 251,
+    tags: ['Sourcetree', '成长'],
+    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   }
 ]
 

@@ -30,13 +30,19 @@
           <template #header>
             <div class="card-header">
               <div>
-                <h2>最新文章</h2>
+                <h2 class="title-with-icon">
+                  <span class="title-icon-badge">
+                    <SiteIcon name="blog" :size="20" />
+                  </span>
+                  <span>最新文章</span>
+                </h2>
                 <p class="section-subtitle">共 {{ articleCount }} 篇内容，持续更新中</p>
               </div>
               <div class="header-actions">
                 <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
-                <el-button plain :loading="loading" @click="postStore.fetchPosts">
-                  刷新文章
+                <el-button plain class="action-with-icon" :loading="loading" @click="postStore.fetchPosts">
+                  <SiteIcon name="spark" :size="18" class="button-icon" />
+                  <span>刷新文章</span>
                 </el-button>
               </div>
             </div>
@@ -57,10 +63,18 @@
                   <el-tag size="small" effect="plain" type="primary">
                     {{ post.category }}
                   </el-tag>
-                  <span>{{ post.date }}</span>
-                  <span>{{ post.readTime }}</span>
-                  <span>{{ post.views }} 阅读</span>
-                  <span>语雀专栏</span>
+                  <span class="meta-chip">
+                    <SiteIcon name="compass" :size="16" />
+                    <span>{{ post.date }}</span>
+                  </span>
+                  <span class="meta-chip">
+                    <SiteIcon name="read" :size="16" />
+                    <span>{{ post.readTime }}</span>
+                  </span>
+                  <span class="meta-chip">
+                    <SiteIcon name="spark" :size="16" />
+                    <span>{{ post.views }} 阅读</span>
+                  </span>
                 </div>
 
                 <h3>
@@ -68,9 +82,10 @@
                     :href="post.yuqueUrl"
                     target="_blank"
                     rel="noreferrer"
-                    class="article-title-link"
+                    class="article-title-link title-with-inline-icon"
                   >
-                    {{ post.title }}
+                    <SiteIcon name="blog" :size="20" />
+                    <span>{{ post.title }}</span>
                   </a>
                 </h3>
                 <p>{{ post.summary }}</p>
@@ -91,12 +106,14 @@
                       :href="post.yuqueUrl"
                       target="_blank"
                       rel="noreferrer"
-                      class="article-link-button"
+                      class="article-link-button action-with-icon"
                     >
-                      去语雀阅读全文
+                      <SiteIcon name="read" :size="18" class="button-icon" />
+                      <span>去语雀阅读全文</span>
                     </a>
-                    <el-button class="article-secondary-button" plain @click="goToAiAssistant(post)">
-                      AI 总结这篇文章
+                    <el-button class="article-secondary-button action-with-icon" plain @click="goToAiAssistant(post)">
+                      <SiteIcon name="ai" :size="18" class="button-icon" />
+                      <span>AI 总结这篇文章</span>
                     </el-button>
                   </div>
                 </div>
@@ -110,7 +127,10 @@
         <el-card class="sidebar-card profile-card" shadow="never">
           <template #header>
             <div class="card-header">
-              <h2>个人简介</h2>
+              <h2 class="title-with-inline-icon">
+                <SiteIcon name="user" :size="18" />
+                <span>个人简介</span>
+              </h2>
             </div>
           </template>
 
@@ -144,7 +164,10 @@
         <el-card class="sidebar-card" shadow="never">
           <template #header>
             <div class="card-header">
-              <h2>分类</h2>
+              <h2 class="title-with-inline-icon">
+                <SiteIcon name="layers" :size="18" />
+                <span>分类</span>
+              </h2>
             </div>
           </template>
 
@@ -163,7 +186,10 @@
         <el-card class="sidebar-card" shadow="never">
           <template #header>
             <div class="card-header">
-              <h2>归档</h2>
+              <h2 class="title-with-inline-icon">
+                <SiteIcon name="read" :size="18" />
+                <span>归档</span>
+              </h2>
             </div>
           </template>
 
@@ -187,6 +213,7 @@
 import { computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
+import SiteIcon from '@/components/SiteIcon.vue'
 import { usePostStore } from '@/stores/post'
 
 const router = useRouter()

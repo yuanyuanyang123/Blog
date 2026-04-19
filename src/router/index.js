@@ -69,7 +69,7 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  document.title = `${to.meta.title || '首页'} | 袁媛博客`
+  document.title = `${to.meta.title || '首页'} | 缘缘小屋`
 })
 
 export default router

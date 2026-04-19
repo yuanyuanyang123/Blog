@@ -17,6 +17,7 @@
           class="nav-menu-link"
           :class="{ 'is-active': route.path === item.path }"
         >
+          <SiteIcon :name="item.icon" :size="16" class="nav-link-icon" />
           <span>{{ item.label }}</span>
         </router-link>
       </nav>
@@ -28,7 +29,7 @@
 
     <footer class="shell-footer">
       <span>{{ appStore.siteName }}</span>
-      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章 / AI 助手</span>
+      <span>GitHub 项目：<a href="https://github.com/yuanyuanyang123/Blog.git" target="_blank" rel="noreferrer">github.com/yuanyuanyang123/Blog.git</a></span>
     </footer>
 
     <router-link
@@ -43,7 +44,7 @@
       </span>
       <span class="ai-float-label">
         <strong>AI 助手</strong>
-        <em>{{ isAiRoute ? '当前正在使用' : '左下角快速唤起' }}</em>
+        <em>{{ isAiRoute ? '当前正在使用' : '右下角快速唤起' }}</em>
       </span>
     </router-link>
   </div>
@@ -52,6 +53,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import SiteIcon from '@/components/SiteIcon.vue'
 import { useAppStore } from '@/stores/app'
 
 const route = useRoute()
