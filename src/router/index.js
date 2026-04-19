@@ -1,0 +1,63 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+
+const routes = [
+  {
+    path: '/',
+    component: DefaultLayout,
+    children: [
+      {
+        path: '',
+        redirect: '/resume'
+      },
+      {
+        path: 'resume',
+        name: 'resume',
+        component: () => import('@/views/ResumeView.vue'),
+        meta: {
+          title: '个人简历'
+        }
+      },
+      {
+        path: 'projects',
+        name: 'projects',
+        component: () => import('@/views/ProjectsView.vue'),
+        meta: {
+          title: '项目经历'
+        }
+      },
+      {
+        path: 'skills',
+        name: 'skills',
+        component: () => import('@/views/SkillsView.vue'),
+        meta: {
+          title: '专业技能'
+        }
+      },
+      {
+        path: 'blog',
+        name: 'blog',
+        component: () => import('@/views/BlogView.vue'),
+        meta: {
+          title: '个人博客文章'
+        }
+      }
+    ]
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+  scrollBehavior() {
+    return {
+      top: 0
+    }
+  }
+})
+
+router.afterEach((to) => {
+  document.title = `${to.meta.title || '个人简历'} | 缘缘博客`
+})
+
+export default router
