@@ -31,7 +31,12 @@
                 <h2>最新文章</h2>
                 <p class="section-subtitle">共 {{ articleCount }} 篇内容，持续更新中</p>
               </div>
-              <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
+              <div class="header-actions">
+                <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
+                <el-button plain :loading="loading" @click="postStore.fetchPosts">
+                  刷新文章
+                </el-button>
+              </div>
             </div>
           </template>
 
@@ -53,9 +58,19 @@
                   <span>{{ post.date }}</span>
                   <span>{{ post.readTime }}</span>
                   <span>{{ post.views }} 阅读</span>
+                  <span>语雀专栏</span>
                 </div>
 
-                <h3>{{ post.title }}</h3>
+                <h3>
+                  <a
+                    :href="post.yuqueUrl"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="article-title-link"
+                  >
+                    {{ post.title }}
+                  </a>
+                </h3>
                 <p>{{ post.summary }}</p>
 
                 <div class="article-footer">
@@ -68,9 +83,14 @@
                       # {{ tag }}
                     </span>
                   </div>
-                  <el-button text type="primary" @click="postStore.fetchPosts">
-                    刷新文章
-                  </el-button>
+                  <a
+                    :href="post.yuqueUrl"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="article-link-button"
+                  >
+                    去语雀阅读全文
+                  </a>
                 </div>
               </article>
             </template>

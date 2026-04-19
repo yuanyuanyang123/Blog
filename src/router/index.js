@@ -8,7 +8,11 @@ const routes = [
     children: [
       {
         path: '',
-        redirect: '/resume'
+        name: 'home',
+        component: () => import('@/views/HomeView.vue'),
+        meta: {
+          title: '首页'
+        }
       },
       {
         path: 'resume',
@@ -57,7 +61,7 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  document.title = `${to.meta.title || '个人简历'} | 缘缘博客`
+  document.title = `${to.meta.title || '首页'} | 袁媛博客`
 })
 
 export default router

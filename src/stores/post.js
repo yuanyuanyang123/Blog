@@ -10,7 +10,8 @@ const blogSeedPosts = [
     date: '2026-04-18',
     readTime: '5 分钟',
     views: 286,
-    tags: ['博客搭建', '日常记录']
+    tags: ['博客搭建', '日常记录'],
+    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/life-as-writing'
   },
   {
     id: 2,
@@ -20,7 +21,8 @@ const blogSeedPosts = [
     date: '2026-04-15',
     readTime: '7 分钟',
     views: 412,
-    tags: ['界面设计', '博客风格']
+    tags: ['界面设计', '博客风格'],
+    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/chinese-blog-layout'
   },
   {
     id: 3,
@@ -30,7 +32,8 @@ const blogSeedPosts = [
     date: '2026-04-12',
     readTime: '6 分钟',
     views: 368,
-    tags: ['Pinia', 'Vue3']
+    tags: ['Pinia', 'Vue3'],
+    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/pinia-blog-store'
   },
   {
     id: 4,
@@ -40,7 +43,8 @@ const blogSeedPosts = [
     date: '2026-04-08',
     readTime: '4 分钟',
     views: 251,
-    tags: ['写作', '成长']
+    tags: ['写作', '成长'],
+    yuqueUrl: 'https://www.yuque.com/yuanyuan/blog/keep-writing'
   }
 ]
 

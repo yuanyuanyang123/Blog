@@ -31,7 +31,7 @@
 
     <footer class="shell-footer">
       <span>{{ appStore.siteName }}</span>
-      <span>导航分类：个人简历 / 项目经历 / 专业技能 / 个人博客文章</span>
+      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章</span>
     </footer>
   </div>
 </template>
