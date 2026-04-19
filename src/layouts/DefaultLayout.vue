@@ -5,7 +5,7 @@
         <span class="brand-badge">YY</span>
         <div>
           <p class="brand-title">{{ appStore.siteName }}</p>
-          <p class="brand-subtitle">个人作品、经历与博客内容展示站</p>
+          <p class="brand-subtitle">个人作品、博客文章与 AI 助手展示站</p>
         </div>
       </div>
 
@@ -31,7 +31,7 @@
 
     <footer class="shell-footer">
       <span>{{ appStore.siteName }}</span>
-      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章</span>
+      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章 / AI助手</span>
     </footer>
   </div>
 </template>

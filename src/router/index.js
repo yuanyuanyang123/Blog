@@ -45,6 +45,14 @@ const routes = [
         meta: {
           title: '个人博客文章'
         }
+      },
+      {
+        path: 'ai-assistant',
+        name: 'ai-assistant',
+        component: () => import('@/views/AIAssistantView.vue'),
+        meta: {
+          title: 'AI助手'
+        }
       }
     ]
   }

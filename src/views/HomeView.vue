@@ -5,29 +5,29 @@
         <p class="hero-tag">首页</p>
         <h1>欢迎来到袁媛的个人网站。</h1>
         <p class="hero-description">
-          这里集中展示个人简历、项目经历、专业技能和博客文章，
-          让访问者可以从首页快速了解你，也方便继续深入查看每个板块。
+          这里集中展示个人简历、项目经历、专业技能、博客文章和 AI 助手，
+          访问者可以从首页快速进入最想了解的内容。
         </p>
 
         <div class="hero-actions">
           <router-link to="/resume" class="article-link-button">
             查看个人简历
           </router-link>
-          <router-link to="/blog" class="project-intro-link">
-            浏览博客文章
+          <router-link to="/ai-assistant" class="project-intro-link">
+            体验 AI 助手
           </router-link>
         </div>
       </div>
 
       <div class="hero-highlight">
-        <span class="hero-highlight-tag">站点导览</span>
-        <h2>首页已经加入导航</h2>
+        <span class="hero-highlight-tag">本站亮点</span>
+        <h2>接入 AI 助手总结博客文章</h2>
         <p>
-          现在网站保留了原有四个分类，同时新增首页作为统一入口。
-          这样整体结构会更完整，也更符合个人网站的浏览习惯。
+          现在除了原有的个人展示内容，你还可以在 AI 助手页面里选择文章、
+          粘贴正文内容，或者直接从博客页把文章送去做总结。
         </p>
         <el-alert
-          title="首页、个人简历、项目经历、专业技能、个人博客文章均已保留。"
+          title="AI 助手支持接入真实大模型接口，也支持未配置时的本地演示模式。"
           type="success"
           :closable="false"
           show-icon
@@ -76,6 +76,14 @@
             <p>阅读文章摘要，并跳转到对应的语雀文档查看完整内容。</p>
             <router-link to="/blog" class="project-intro-link">
               进入博客文章
+            </router-link>
+          </article>
+
+          <article class="about-item home-entry-card">
+            <h3>AI 助手</h3>
+            <p>接入大模型总结博客文章，快速生成主题概述、要点摘要和传播文案。</p>
+            <router-link to="/ai-assistant" class="project-intro-link">
+              进入 AI 助手
             </router-link>
           </article>
         </div>

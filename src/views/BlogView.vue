@@ -5,7 +5,8 @@
         <p class="hero-tag">个人博客文章</p>
         <h1>记录技术、生活和那些值得回看的普通日子。</h1>
         <p class="hero-description">
-          这里放着最近写下的文章、零散的灵感和一些慢慢整理出来的经验，希望它读起来轻松，也足够真诚。
+          这里放着最近写下的文章、零散的灵感和慢慢整理出来的经验。
+          你可以继续跳到语雀阅读全文，也可以直接交给 AI 助手做总结。
         </p>
       </div>
 
@@ -73,7 +74,7 @@
                 </h3>
                 <p>{{ post.summary }}</p>
 
-                <div class="article-footer">
+                <div class="article-footer article-actions">
                   <div class="article-tags">
                     <span
                       v-for="tag in post.tags"
@@ -83,14 +84,20 @@
                       # {{ tag }}
                     </span>
                   </div>
-                  <a
-                    :href="post.yuqueUrl"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="article-link-button"
-                  >
-                    去语雀阅读全文
-                  </a>
+
+                  <div class="article-action-buttons">
+                    <a
+                      :href="post.yuqueUrl"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="article-link-button"
+                    >
+                      去语雀阅读全文
+                    </a>
+                    <el-button plain @click="goToAiAssistant(post)">
+                      AI 总结这篇文章
+                    </el-button>
+                  </div>
                 </div>
               </article>
             </template>
@@ -178,8 +185,10 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
 import { usePostStore } from '@/stores/post'
 
+const router = useRouter()
 const postStore = usePostStore()
 
 const {
@@ -195,6 +204,15 @@ const {
 
 const articleCount = computed(() => postStore.articleCount)
 const totalViews = computed(() => postStore.totalViews)
+
+function goToAiAssistant(post) {
+  router.push({
+    path: '/ai-assistant',
+    query: {
+      postId: String(post.id)
+    }
+  })
+}
 
 onMounted(() => {
   if (!posts.value.length) {

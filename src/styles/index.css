@@ -462,6 +462,72 @@ a {
   gap: 14px;
 }
 
+.assistant-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.assistant-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.assistant-panel .el-card__body {
+  display: grid;
+  gap: 18px;
+}
+
+.assistant-form,
+.summary-output {
+  display: grid;
+  gap: 16px;
+}
+
+.post-picker {
+  display: grid;
+  gap: 10px;
+}
+
+.picker-label {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.assistant-actions,
+.article-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.article-actions {
+  align-items: flex-start;
+}
+
+.config-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.summary-card {
+  padding: 20px;
+  border: 1px solid var(--line-color);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.summary-card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-primary);
+  line-height: 1.9;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", serif;
+}
+
 @media (max-width: 960px) {
   .app-shell {
     padding: 16px;
@@ -470,6 +536,7 @@ a {
   .shell-header,
   .shell-footer,
   .hero-banner,
+  .assistant-grid,
   .blog-layout,
   .about-grid {
     grid-template-columns: 1fr;
@@ -506,7 +573,9 @@ a {
   .article-footer,
   .profile-top,
   .stats-grid,
-  .header-actions {
+  .header-actions,
+  .assistant-actions,
+  .article-action-buttons {
     flex-direction: column;
     align-items: flex-start;
   }
