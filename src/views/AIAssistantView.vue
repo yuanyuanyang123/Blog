@@ -17,7 +17,8 @@
         <p class="assistant-status-text">{{ yuqueRuntimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
-          :type="runtimeInfo.mode === 'local' ? 'warning' : 'success'"
+          class="hero-quote-alert"
+          type="info"
           :closable="false"
           show-icon
         />

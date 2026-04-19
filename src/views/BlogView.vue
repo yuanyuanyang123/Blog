@@ -16,7 +16,8 @@
         <p>{{ featuredPost.description }}</p>
         <el-alert
           :title="heroQuote"
-          type="success"
+          class="hero-quote-alert"
+          type="info"
           :closable="false"
           show-icon
         />

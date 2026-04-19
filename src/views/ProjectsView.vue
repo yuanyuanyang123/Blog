@@ -53,31 +53,31 @@
 <script setup>
 const projects = [
   {
-    name: '管理平台重构项目',
-    type: '企业后台系统',
-    stack: 'Vue 3 / Element Plus',
+    name: '传统与非遗文化平台',
+    type: '前台系统',
+    stack: 'Vue3 + Vant UI + Pinia+天行数据API对接+图片懒加载（Vant内置）',
     period: '2025.08 - 2025.12',
-    description: '负责页面模块拆分、权限路由接入、公共组件沉淀和接口联调，提升迭代效率和页面一致性。',
-    projectUrl: 'https://your-project-demo.example.com/admin-platform',
-    introUrl: 'https://www.yuque.com/yuanyuan/project/admin-platform'
+    description: '移动端传统文化展示平台，集成诗词检索、每日推荐、收藏及图片懒加载功能。',
+    projectUrl: 'http://yuanyuan.sandbox.youyue.info',
+    introUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/nhtoi8ok4ngpqzig'
   },
   {
-    name: '个人内容平台搭建',
-    type: '内容展示站点',
-    stack: 'Vite / Pinia / Vue Router',
-    period: '2026.01 - 2026.03',
-    description: '从零搭建博客与作品展示站，整理文章、项目、分类和归档信息，完成整体视觉风格统一。',
-    projectUrl: 'https://your-project-demo.example.com/personal-site',
+    name: '中医养生云平台（毕业设计）',
+    type: '前后端结合',
+    stack: 'Vue3 + Element Plus + ECharts + 支付宝沙箱支付  + WangEditor富文本编辑器 ',
+    period: '2025.01 - 2025.03',
+    description: 'SpringBoot+Vue实现的养生社区，含论坛发帖、支付功能及数据可视化看板。',
+    projectUrl: '',
     introUrl: 'https://www.yuque.com/yuanyuan/project/personal-site'
   },
   {
-    name: '业务看板可视化项目',
+    name: '数学教育互动平台',
     type: '数据可视化',
-    stack: '图表联动 / 组件封装',
-    period: '2025.03 - 2025.06',
-    description: '参与图表组件封装与筛选联动设计，让复杂业务数据的查看路径更直观、更高效。',
-    projectUrl: 'https://your-project-demo.example.com/dashboard',
-    introUrl: 'https://www.yuque.com/yuanyuan/project/dashboard'
+    stack: 'Vue3 + TypeScript + Pinia + Ant Design Vue +Base64/JSON数据转换+动态布局引擎（Mathigon二次开发）',
+    period: '2024.12 - 2025.06',
+    description: '面向数学教育的可视化题库编辑系统，支持题型创建、编辑、智能判题及多版本数据兼容。',
+    projectUrl: 'https://elf-study-companion.huohua.com/download',
+    introUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/rkg4azq0sga5x65d'
   }
 ]
 </script>

@@ -1,28 +1,25 @@
 <template>
   <div class="app-shell">
     <header class="shell-header">
-      <div class="brand-block">
+      <router-link to="/" class="brand-block brand-link">
         <span class="brand-badge">YY</span>
         <div>
           <p class="brand-title">{{ appStore.siteName }}</p>
           <p class="brand-subtitle">个人作品、博客文章与 AI 助手展示站</p>
         </div>
-      </div>
+      </router-link>
 
-      <el-menu
-        :default-active="route.path"
-        mode="horizontal"
-        router
-        class="nav-menu"
-      >
-        <el-menu-item
+      <nav class="nav-menu" aria-label="主导航">
+        <router-link
           v-for="item in appStore.navItems"
           :key="item.path"
-          :index="item.path"
+          :to="item.path"
+          class="nav-menu-link"
+          :class="{ 'is-active': route.path === item.path }"
         >
-          {{ item.label }}
-        </el-menu-item>
-      </el-menu>
+          <span>{{ item.label }}</span>
+        </router-link>
+      </nav>
     </header>
 
     <main class="shell-main">
@@ -31,15 +28,33 @@
 
     <footer class="shell-footer">
       <span>{{ appStore.siteName }}</span>
-      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章 / AI助手</span>
+      <span>导航分类：首页 / 个人简历 / 项目经历 / 专业技能 / 个人博客文章 / AI 助手</span>
     </footer>
+
+    <router-link
+      to="/ai-assistant"
+      class="ai-float-entry"
+      :class="{ 'is-active': isAiRoute }"
+      aria-label="打开 AI 助手"
+    >
+      <span class="ai-float-ball">
+        <span class="ai-float-orbit"></span>
+        <span class="ai-float-core">AI</span>
+      </span>
+      <span class="ai-float-label">
+        <strong>AI 助手</strong>
+        <em>{{ isAiRoute ? '当前正在使用' : '左下角快速唤起' }}</em>
+      </span>
+    </router-link>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 
 const route = useRoute()
 const appStore = useAppStore()
+const isAiRoute = computed(() => route.path === '/ai-assistant')
 </script>

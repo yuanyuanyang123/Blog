@@ -28,7 +28,8 @@
         </p>
         <el-alert
           title="AI 助手支持接入真实大模型接口，也支持未配置时的本地演示模式。"
-          type="success"
+          class="hero-quote-alert"
+          type="info"
           :closable="false"
           show-icon
         />
