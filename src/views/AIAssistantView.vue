@@ -3,16 +3,16 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>接入 DeepSeek，帮你快速总结博客文章。</h1>
+        <h1>接入 LongCat，帮你快速总结博客文章。</h1>
         <p class="hero-description">
           你可以直接选择站内博客文章作为素材，也可以手动粘贴正文内容。
-          页面优先使用 DeepSeek API 生成中文总结，未配置时会自动切换到本地演示模式。
+          页面优先使用 LongCat 平台生成中文总结，未配置时会自动切换到本地演示模式。
         </p>
       </div>
 
       <div class="hero-highlight">
         <span class="hero-highlight-tag">运行状态</span>
-        <h2>DeepSeek 总结能力已接入</h2>
+        <h2>LongCat 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
@@ -72,7 +72,7 @@
 
           <div class="assistant-actions">
             <el-button type="primary" :loading="loading" @click="handleSummarize">
-              开始 DeepSeek 总结
+              开始 LongCat 总结
             </el-button>
             <el-button plain @click="handleReset">
               清空内容
@@ -88,7 +88,16 @@
             </a>
           </div>
 
-
+          <p class="config-hint">
+            请在项目根目录配置：
+            `VITE_LONGCAT_API_KEY`
+            可选配置：
+            `VITE_LONGCAT_BASE_URL`
+            和
+            `VITE_LONGCAT_MODEL`
+            。默认基地址为 `https://api.longcat.chat/openai`，
+            默认模型为 `LongCat-Flash-Chat`。
+          </p>
         </div>
       </el-card>
 
@@ -105,13 +114,13 @@
         <div class="summary-output">
           <el-empty
             v-if="!summaryResult"
-            description="还没有生成结果，选择文章或粘贴内容后点击“开始 DeepSeek 总结”。"
+            description="还没有生成结果，选择文章或粘贴内容后点击“开始 LongCat 总结”。"
           />
 
           <template v-else>
             <el-alert
               v-if="usedFallback"
-              title="DeepSeek 当前不可用或尚未配置，已自动切换为本地演示总结。"
+              title="LongCat 当前不可用或尚未配置，已自动切换为本地演示总结。"
               type="warning"
               :closable="false"
               show-icon
@@ -152,10 +161,10 @@ const usedFallback = ref(false)
 const runtimeInfo = getAiRuntimeInfo()
 const runtimeAlert = computed(() => {
   if (runtimeInfo.mode === 'local') {
-    return '你可以先体验页面流程，后续把 DeepSeek API Key 配进去即可切换到真实总结。'
+    return '你可以先体验页面流程，后续把 LongCat API Key 配进去即可切换到真实总结。'
   }
 
-  return '当前页面会优先调用 DeepSeek 官方对话接口来生成文章总结。'
+  return '当前页面会优先调用 LongCat 平台的 OpenAI 兼容接口来生成文章总结。'
 })
 
 function fillFromPost(post) {

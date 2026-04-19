@@ -1,8 +1,8 @@
 import axios from 'axios'
 
-const deepSeekBaseUrl = (import.meta.env.VITE_DEEPSEEK_BASE_URL || 'https://api.deepseek.com').trim()
-const deepSeekApiKey = (import.meta.env.VITE_DEEPSEEK_API_KEY || '').trim()
-const deepSeekModel = (import.meta.env.VITE_DEEPSEEK_MODEL || 'deepseek-chat').trim()
+const longCatBaseUrl = (import.meta.env.VITE_LONGCAT_BASE_URL || 'https://api.longcat.chat/openai').trim()
+const longCatApiKey = (import.meta.env.VITE_LONGCAT_API_KEY || '').trim()
+const longCatModel = (import.meta.env.VITE_LONGCAT_MODEL || 'LongCat-Flash-Chat').trim()
 
 function buildPrompt({ title, content, style }) {
   return [
@@ -34,7 +34,7 @@ function buildLocalSummary({ title, content, style }) {
     '3 条要点摘要',
     '1. 文章先抛出一个明确主题，并用具体描述让读者快速进入语境。',
     '2. 内容重点落在经验、观察或方法总结上，适合作为博客摘要与首页推荐文案。',
-    '3. 当你配置好 DeepSeek API Key 后，这里会自动切换为真实大模型总结结果。',
+    '3. 当你配置好 LongCat API Key 后，这里会自动切换为真实大模型总结结果。',
     '',
     '推荐语',
     '这篇文章适合放在首页推荐位，既能概括作者的表达风格，也方便读者快速判断是否值得继续阅读全文。'
@@ -63,16 +63,16 @@ function extractSummary(data) {
 }
 
 export function getAiRuntimeInfo() {
-  if (deepSeekApiKey) {
+  if (longCatApiKey) {
     return {
-      mode: 'deepseek',
-      label: `已连接 DeepSeek 模型：${deepSeekModel}`
+      mode: 'longcat',
+      label: `已连接 LongCat 模型：${longCatModel}`
     }
   }
 
   return {
     mode: 'local',
-    label: '当前未配置 DeepSeek API Key，页面将使用本地演示总结。'
+    label: '当前未配置 LongCat API Key，页面将使用本地演示总结。'
   }
 }
 
@@ -80,34 +80,29 @@ export async function summarizeBlogArticle(payload) {
   const runtime = getAiRuntimeInfo()
 
   try {
-    if (deepSeekApiKey) {
-      const requestBody = {
-        model: deepSeekModel,
-        messages: [
-          {
-            role: 'system',
-            content: '你是一个中文博客助手，擅长总结文章、提炼结构和输出适合展示的摘要。'
-          },
-          {
-            role: 'user',
-            content: buildPrompt(payload)
-          }
-        ],
-        stream: false
-      }
-
-      // DeepSeek 官方文档说明：deepseek-reasoner 不支持 temperature。
-      if (deepSeekModel !== 'deepseek-reasoner') {
-        requestBody.temperature = 0.7
-      }
-
+    if (longCatApiKey) {
       const response = await axios.post(
-        `${deepSeekBaseUrl.replace(/\/$/, '')}/chat/completions`,
-        requestBody,
+        `${longCatBaseUrl.replace(/\/$/, '')}/v1/chat/completions`,
+        {
+          model: longCatModel,
+          messages: [
+            {
+              role: 'system',
+              content: '你是一个中文博客助手，擅长总结文章、提炼结构和输出适合展示的摘要。'
+            },
+            {
+              role: 'user',
+              content: buildPrompt(payload)
+            }
+          ],
+          stream: false,
+          max_tokens: 1200,
+          temperature: 0.7
+        },
         {
           timeout: 30000,
           headers: {
-            Authorization: `Bearer ${deepSeekApiKey}`,
+            Authorization: `Bearer ${longCatApiKey}`,
             'Content-Type': 'application/json'
           }
         }
