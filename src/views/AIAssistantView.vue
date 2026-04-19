@@ -3,16 +3,16 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>接入大模型，帮你快速总结博客文章。</h1>
+        <h1>接入 DeepSeek，帮你快速总结博客文章。</h1>
         <p class="hero-description">
-          你可以直接选择博客文章作为素材，也可以手动粘贴正文内容。
-          页面支持接入真实大模型接口，未配置时也能先用本地演示模式体验流程。
+          你可以直接选择站内博客文章作为素材，也可以手动粘贴正文内容。
+          页面优先使用 DeepSeek API 生成中文总结，未配置时会自动切换到本地演示模式。
         </p>
       </div>
 
       <div class="hero-highlight">
         <span class="hero-highlight-tag">运行状态</span>
-        <h2>AI 总结能力已接入页面</h2>
+        <h2>DeepSeek 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
@@ -72,7 +72,7 @@
 
           <div class="assistant-actions">
             <el-button type="primary" :loading="loading" @click="handleSummarize">
-              开始 AI 总结
+              开始 DeepSeek 总结
             </el-button>
             <el-button plain @click="handleReset">
               清空内容
@@ -88,12 +88,7 @@
             </a>
           </div>
 
-          <p class="config-hint">
-            可选配置：
-            `VITE_AI_SUMMARY_URL` 自定义摘要接口，或使用
-            `VITE_AI_BASE_URL` / `VITE_AI_API_KEY` / `VITE_AI_MODEL`
-            连接 OpenAI 兼容接口。
-          </p>
+
         </div>
       </el-card>
 
@@ -102,7 +97,7 @@
           <div class="card-header">
             <div>
               <h2>总结结果</h2>
-              <p class="section-subtitle">输出会根据你选择的模式自动生成中文摘要</p>
+              <p class="section-subtitle">输出会根据你选择的风格自动生成中文摘要</p>
             </div>
           </div>
         </template>
@@ -110,13 +105,13 @@
         <div class="summary-output">
           <el-empty
             v-if="!summaryResult"
-            description="还没有生成结果，选择文章或粘贴内容后点击“开始 AI 总结”。"
+            description="还没有生成结果，选择文章或粘贴内容后点击“开始 DeepSeek 总结”。"
           />
 
           <template v-else>
             <el-alert
               v-if="usedFallback"
-              title="真实接口当前不可用，已自动切换为本地演示总结。"
+              title="DeepSeek 当前不可用或尚未配置，已自动切换为本地演示总结。"
               type="warning"
               :closable="false"
               show-icon
@@ -157,10 +152,10 @@ const usedFallback = ref(false)
 const runtimeInfo = getAiRuntimeInfo()
 const runtimeAlert = computed(() => {
   if (runtimeInfo.mode === 'local') {
-    return '你可以先体验页面流程，后续把真实接口地址或模型配置补进去。'
+    return '你可以先体验页面流程，后续把 DeepSeek API Key 配进去即可切换到真实总结。'
   }
 
-  return '当前页面会优先调用真实大模型接口来生成文章总结。'
+  return '当前页面会优先调用 DeepSeek 官方对话接口来生成文章总结。'
 })
 
 function fillFromPost(post) {
