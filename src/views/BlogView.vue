@@ -36,7 +36,7 @@
                   </span>
                   <span>最新文章</span>
                 </h2>
-                <p class="section-subtitle">共 {{ articleCount }} 篇内容，当前已展示 {{ displayedCount }} 篇</p>
+                <p class="section-subtitle">共 {{ articleCount }} 篇内容，当前匹配 {{ filteredCount }} 篇，已展示 {{ displayedCount }} 篇</p>
               </div>
               <div class="header-actions">
                 <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
@@ -51,9 +51,27 @@
           <el-skeleton v-if="loading" :rows="6" animated />
 
           <div v-else class="article-list">
-            <el-empty v-if="!posts.length" description="暂时还没有文章，点击刷新后再试。" />
+            <div class="article-toolbar">
+              <div class="article-search-box">
+                <span class="article-search-icon">
+                  <SiteIcon name="compass" :size="16" />
+                </span>
+                <el-input
+                  v-model="searchKeyword"
+                  clearable
+                  placeholder="搜索标题、摘要、分类或标签"
+                />
+              </div>
+              <p class="article-search-hint">输入关键词后会即时筛选文章列表</p>
+            </div>
 
-            <template v-else>
+            <el-empty v-if="!posts.length" description="暂时还没有文章，点击刷新后再试。" />
+            <el-empty
+              v-else-if="!filteredPosts.length"
+              description="没有找到匹配的文章，试试换个关键词。"
+            />
+
+            <template v-else-if="filteredPosts.length">
               <article
                 v-for="post in visiblePosts"
                 :key="post.renderId"
@@ -244,14 +262,36 @@ const {
 
 const visibleCount = ref(PAGE_SIZE)
 const loadMoreTrigger = ref(null)
+const searchKeyword = ref('')
 
 let loadMoreObserver
 
 const articleCount = computed(() => postStore.articleCount)
 const totalViews = computed(() => postStore.totalViews)
-const visiblePosts = computed(() => posts.value.slice(0, visibleCount.value))
+const normalizedKeyword = computed(() => searchKeyword.value.trim().toLowerCase())
+const filteredPosts = computed(() => {
+  if (!normalizedKeyword.value) {
+    return posts.value
+  }
+
+  return posts.value.filter((post) => {
+    const searchText = [
+      post.title,
+      post.summary,
+      post.category,
+      post.date,
+      ...(post.tags || [])
+    ]
+      .join(' ')
+      .toLowerCase()
+
+    return searchText.includes(normalizedKeyword.value)
+  })
+})
+const visiblePosts = computed(() => filteredPosts.value.slice(0, visibleCount.value))
+const filteredCount = computed(() => filteredPosts.value.length)
 const displayedCount = computed(() => visiblePosts.value.length)
-const hasMorePosts = computed(() => visibleCount.value < posts.value.length)
+const hasMorePosts = computed(() => visibleCount.value < filteredPosts.value.length)
 
 function goToAiAssistant(post) {
   router.push({
@@ -301,7 +341,16 @@ function setupObserver() {
 watch(
   () => posts.value.length,
   async () => {
-    visibleCount.value = Math.min(PAGE_SIZE, posts.value.length)
+    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
+    await nextTick()
+    setupObserver()
+  }
+)
+
+watch(
+  normalizedKeyword,
+  async () => {
+    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
     await nextTick()
     setupObserver()
   }
@@ -319,7 +368,7 @@ onMounted(async () => {
   if (!posts.value.length) {
     await postStore.fetchPosts()
   } else {
-    visibleCount.value = Math.min(PAGE_SIZE, posts.value.length)
+    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
   }
 
   await nextTick()
