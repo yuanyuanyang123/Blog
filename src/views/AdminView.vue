@@ -1,0 +1,116 @@
+<template>
+  <section class="admin-page">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">CONTENT OPERATIONS</p>
+        <h1>内容管理中心</h1>
+        <p>集中维护文章、项目经历和专业技能，保存后立即同步到 MySQL。</p>
+      </div>
+      <el-button type="primary" @click="openCreate">新建{{ activeLabel }}</el-button>
+    </header>
+
+    <div class="metric-strip">
+      <div><strong>{{ posts.length }}</strong><span>文章</span></div>
+      <div><strong>{{ projects.length }}</strong><span>项目</span></div>
+      <div><strong>{{ skills.length }}</strong><span>技能</span></div>
+      <div><strong>{{ publishedCount }}</strong><span>公开内容</span></div>
+    </div>
+
+    <el-tabs v-model="active" class="admin-tabs" @tab-change="loadCurrent">
+      <el-tab-pane label="文章管理" name="posts">
+        <el-table :data="posts" v-loading="loading" empty-text="暂无文章，点击右上角新建">
+          <el-table-column prop="title" label="标题" min-width="220" />
+          <el-table-column prop="category" label="分类" width="120" />
+          <el-table-column prop="status" label="状态" width="110">
+            <template #default="{ row }"><el-tag :type="row.status === 'PUBLISHED' ? 'success' : row.status === 'OFFLINE' ? 'info' : 'warning'">{{ statusText[row.status] }}</el-tag></template>
+          </el-table-column>
+          <el-table-column prop="viewCount" label="阅读" width="80" />
+          <el-table-column label="操作" width="280" fixed="right">
+            <template #default="{ row }">
+              <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+              <el-button v-if="row.status !== 'PUBLISHED'" link type="success" @click="changePostStatus(row, true)">发布</el-button>
+              <el-button v-else link @click="changePostStatus(row, false)">下线</el-button>
+              <el-button link type="danger" @click="removeItem(row)">删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-tab-pane>
+
+      <el-tab-pane label="项目管理" name="projects">
+        <el-table :data="projects" v-loading="loading" empty-text="暂无项目">
+          <el-table-column prop="name" label="项目名称" min-width="180" />
+          <el-table-column prop="techStack" label="技术栈" min-width="220" show-overflow-tooltip />
+          <el-table-column label="展示状态" width="110"><template #default="{ row }"><el-tag :type="row.published ? 'success' : 'info'">{{ row.published ? '公开' : '隐藏' }}</el-tag></template></el-table-column>
+          <el-table-column label="精选" width="80"><template #default="{ row }">{{ row.featured ? '是' : '否' }}</template></el-table-column>
+          <el-table-column label="操作" width="160" fixed="right"><template #default="{ row }"><el-button link type="primary" @click="openEdit(row)">编辑</el-button><el-button link type="danger" @click="removeItem(row)">删除</el-button></template></el-table-column>
+        </el-table>
+      </el-tab-pane>
+
+      <el-tab-pane label="技能管理" name="skills">
+        <el-table :data="skills" v-loading="loading" empty-text="暂无技能">
+          <el-table-column prop="name" label="技能" min-width="160" />
+          <el-table-column prop="category" label="分类" width="140" />
+          <el-table-column label="熟练度" min-width="220"><template #default="{ row }"><el-progress :percentage="row.level || 0" /></template></el-table-column>
+          <el-table-column prop="sortNo" label="排序" width="80" />
+          <el-table-column label="操作" width="160" fixed="right"><template #default="{ row }"><el-button link type="primary" @click="openEdit(row)">编辑</el-button><el-button link type="danger" @click="removeItem(row)">删除</el-button></template></el-table-column>
+        </el-table>
+      </el-tab-pane>
+    </el-tabs>
+
+    <el-dialog v-model="dialogVisible" :title="`${editingId ? '编辑' : '新建'}${activeLabel}`" width="min(720px, 92vw)" destroy-on-close>
+      <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
+        <template v-if="active === 'posts'">
+          <div class="form-grid"><el-form-item label="文章标题" prop="title"><el-input v-model="form.title" /></el-form-item><el-form-item label="文章标识" prop="slug"><el-input v-model="form.slug" placeholder="例如 spring-boot-guide" /></el-form-item></div>
+          <div class="form-grid"><el-form-item label="分类"><el-input v-model="form.category" /></el-form-item><el-form-item label="标签"><el-input v-model="form.tags" placeholder="Java,Spring Boot,MySQL" /></el-form-item></div>
+          <el-form-item label="摘要"><el-input v-model="form.summary" type="textarea" :rows="3" /></el-form-item>
+          <el-form-item label="Markdown 正文"><el-input v-model="form.contentMd" type="textarea" :rows="9" /></el-form-item>
+          <el-checkbox v-model="form.featured">设为精选文章</el-checkbox>
+        </template>
+        <template v-else-if="active === 'projects'">
+          <div class="form-grid"><el-form-item label="项目名称" prop="name"><el-input v-model="form.name" /></el-form-item><el-form-item label="项目标识"><el-input v-model="form.slug" /></el-form-item></div>
+          <el-form-item label="技术栈"><el-input v-model="form.techStack" placeholder="Java 17, Spring Boot 3, MySQL 8" /></el-form-item>
+          <el-form-item label="项目简介"><el-input v-model="form.summary" type="textarea" :rows="3" /></el-form-item>
+          <el-form-item label="项目职责与亮点"><el-input v-model="form.content" type="textarea" :rows="6" /></el-form-item>
+          <div class="form-grid"><el-form-item label="仓库地址"><el-input v-model="form.repoUrl" /></el-form-item><el-form-item label="演示地址"><el-input v-model="form.demoUrl" /></el-form-item></div>
+          <el-checkbox v-model="form.published">公开展示</el-checkbox><el-checkbox v-model="form.featured">精选项目</el-checkbox>
+        </template>
+        <template v-else>
+          <div class="form-grid"><el-form-item label="技能名称" prop="name"><el-input v-model="form.name" /></el-form-item><el-form-item label="技能分类"><el-input v-model="form.category" /></el-form-item></div>
+          <el-form-item label="熟练度"><el-slider v-model="form.level" show-input /></el-form-item>
+          <el-form-item label="能力说明"><el-input v-model="form.description" type="textarea" :rows="4" /></el-form-item>
+          <el-form-item label="排序"><el-input-number v-model="form.sortNo" :min="0" /></el-form-item>
+          <el-checkbox v-model="form.published">公开展示</el-checkbox>
+        </template>
+      </el-form>
+      <template #footer><el-button @click="dialogVisible=false">取消</el-button><el-button type="primary" :loading="saving" @click="save">保存</el-button></template>
+    </el-dialog>
+  </section>
+</template>
+
+<script setup>
+import { computed, onMounted, reactive, ref } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import * as api from '@/api/admin'
+
+const active=ref('posts'), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
+const posts=ref([]), projects=ref([]), skills=ref([])
+const form=reactive({})
+const statusText={DRAFT:'草稿',PUBLISHED:'已发布',OFFLINE:'已下线'}
+const activeLabel=computed(()=>({posts:'文章',projects:'项目',skills:'技能'}[active.value]))
+const publishedCount=computed(()=>posts.value.filter(i=>i.status==='PUBLISHED').length+projects.value.filter(i=>i.published).length+skills.value.filter(i=>i.published).length)
+const rules=computed(()=>active.value==='posts'?{title:[{required:true,message:'请输入标题',trigger:'blur'}],slug:[{required:true,message:'请输入文章标识',trigger:'blur'}]}:{name:[{required:true,message:`请输入${activeLabel.value}名称`,trigger:'blur'}]})
+const defaults=()=>active.value==='posts'?{title:'',slug:'',summary:'',category:'',tags:'',contentMd:'',contentHtml:'',featured:false}:active.value==='projects'?{name:'',slug:'',summary:'',content:'',techStack:'',repoUrl:'',demoUrl:'',published:true,featured:false}:{name:'',category:'',level:70,description:'',sortNo:0,published:true}
+const resetForm=(data={})=>{Object.keys(form).forEach(k=>delete form[k]);Object.assign(form,defaults(),JSON.parse(JSON.stringify(data)))}
+async function loadAll(){loading.value=true;try{[posts.value,projects.value,skills.value]=await Promise.all([api.listAdminPosts(),api.listAdminProjects(),api.listAdminSkills()])}catch(error){posts.value=[];projects.value=[];skills.value=[]}finally{loading.value=false}}
+const loadCurrent=()=>loadAll()
+function openCreate(){editingId.value=null;resetForm();dialogVisible.value=true}
+function openEdit(row){editingId.value=row.id;resetForm(row);dialogVisible.value=true}
+async function save(){await formRef.value.validate();saving.value=true;try{const map={posts:[api.createPost,api.updatePost],projects:[api.createProject,api.updateProject],skills:[api.createSkill,api.updateSkill]};const [create,update]=map[active.value];editingId.value?await update(editingId.value,{...form}):await create({...form});ElMessage.success('保存成功');dialogVisible.value=false;await loadAll()}finally{saving.value=false}}
+async function changePostStatus(row,publish){publish?await api.publishPost(row.id):await api.offlinePost(row.id);ElMessage.success(publish?'文章已发布':'文章已下线');await loadAll()}
+async function removeItem(row){await ElMessageBox.confirm(`确定删除“${row.title||row.name}”吗？删除后不可恢复。`,'删除确认',{type:'warning'});const fn={posts:api.deletePost,projects:api.deleteProject,skills:api.deleteSkill}[active.value];await fn(row.id);ElMessage.success('删除成功');await loadAll()}
+onMounted(loadAll)
+</script>
+
+<style scoped>
+.admin-page{max-width:1180px;margin:0 auto;padding:28px 18px 56px}.admin-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}.admin-header h1{margin:4px 0 8px;font-size:30px;color:#2f241f}.admin-header p{margin:0;color:#776861}.eyebrow{font-size:12px;font-weight:700;color:#b45f2d!important}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #eadfd8;background:#fff;margin-bottom:22px}.metric-strip div{padding:18px 22px;border-right:1px solid #eadfd8}.metric-strip div:last-child{border:0}.metric-strip strong{display:block;font-size:26px;color:#2f241f}.metric-strip span{font-size:13px;color:#8b7970}.admin-tabs{background:#fff;border:1px solid #eadfd8;padding:8px 20px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.admin-header{align-items:flex-start;flex-direction:column}.metric-strip{grid-template-columns:repeat(2,1fr)}.metric-strip div:nth-child(2){border-right:0}.form-grid{grid-template-columns:1fr}}
+</style>

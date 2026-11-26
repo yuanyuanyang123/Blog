@@ -5,7 +5,8 @@ export function getPostList() {
     url: '/posts',
     method: 'get',
     params: {
-      _limit: 3
+      page: 0,
+      size: 20
     }
   })
 }

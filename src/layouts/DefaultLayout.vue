@@ -20,6 +20,14 @@
           <SiteIcon :name="item.icon" :size="16" class="nav-link-icon" />
           <span>{{ item.label }}</span>
         </router-link>
+        <router-link
+          to="/admin"
+          class="nav-menu-link"
+          :class="{ 'is-active': route.path === '/admin' }"
+        >
+          <SiteIcon name="project" :size="16" class="nav-link-icon" />
+          <span>内容管理</span>
+        </router-link>
       </nav>
     </header>
 

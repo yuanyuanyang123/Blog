@@ -6,7 +6,7 @@
         <h1>记录技术、生活和那些值得回看的普通日子。</h1>
         <p class="hero-description">
           这里放着最近写下的文章、零散的灵感和慢慢整理出来的经验。
-          你可以继续跳到语雀阅读全文，也可以直接交给 AI 助手做总结。
+          你也可以直接交给 AI 助手做总结。
         </p>
       </div>
 
@@ -127,7 +127,7 @@
                       class="article-link-button action-with-icon"
                     >
                       <SiteIcon name="read" :size="18" class="button-icon" />
-                      <span>去语雀阅读全文</span>
+                      <span>去阅读全文</span>
                     </a>
                     <el-button class="article-secondary-button action-with-icon" plain @click="goToAiAssistant(post)">
                       <SiteIcon name="ai" :size="18" class="button-icon" />

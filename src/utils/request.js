@@ -2,14 +2,14 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 
 const request = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
-  timeout: 8000
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
+  timeout: 10000
 })
 
 request.interceptors.response.use(
-  (response) => response.data,
+  (response) => response.data?.data ?? response.data,
   (error) => {
-    ElMessage.error('请求失败，已切换为本地演示数据。')
+    ElMessage.error(error.response?.data?.message || '请求失败，请确认后端服务已启动')
     return Promise.reject(error)
   }
 )

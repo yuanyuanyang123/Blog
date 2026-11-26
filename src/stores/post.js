@@ -235,8 +235,17 @@ export const usePostStore = defineStore('post', {
       this.loading = true
 
       try {
-        await getPostList()
-        this.posts = createBlogPosts()
+        const result = await getPostList()
+        const rows = result?.content || []
+        this.posts = rows.map((post) => ({
+          ...post,
+          renderId: `post-${post.id}`,
+          date: post.publishedAt ? post.publishedAt.slice(0, 10) : '',
+          readTime: `${Math.max(1, Math.ceil((post.contentMd?.length || 300) / 500))} 分钟`,
+          views: post.viewCount || 0,
+          tags: post.tags ? post.tags.split(',').map((tag) => tag.trim()).filter(Boolean) : [],
+          yuqueUrl: post.slug ? `/blog/${post.slug}` : '#'
+        }))
       } catch (error) {
         this.posts = createBlogPosts()
       } finally {

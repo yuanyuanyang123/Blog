@@ -53,6 +53,22 @@ const routes = [
         meta: {
           title: 'AI助手'
         }
+      },
+      {
+        path: 'blog/:slug',
+        name: 'post-detail',
+        component: () => import('@/views/PostDetailView.vue'),
+        meta: {
+          title: '文章详情'
+        }
+      },
+      {
+        path: 'admin',
+        name: 'admin',
+        component: () => import('@/views/AdminView.vue'),
+        meta: {
+          title: '内容管理中心'
+        }
       }
     ]
   }
