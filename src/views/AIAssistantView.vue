@@ -17,7 +17,6 @@
         </span>
         <h2>LongCat 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
-        <p class="assistant-status-text">{{ ArticleSourceRuntimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
           class="hero-quote-alert"
@@ -107,39 +106,7 @@
                   <span>查看原文</span>
                 </a>
               </div>
-            </div>
-
-            <div class="assistant-section assistant-enhance-section">
-              <h3 class="assistant-section-title title-with-inline-icon">
-                <SiteIcon name="fetch" :size="16" />
-                <span>文章来源抓取增强</span>
-              </h3>
-
-              <div class="post-picker">
-                <span class="picker-label">文章来源文档链接</span>
-                <el-input
-                  v-model="ArticleSourceDocUrl"
-                  placeholder="可选：输入文章来源文档链接后自动抓取正文"
-                />
-              </div>
-
-              <div class="assistant-actions">
-                <el-button plain class="action-with-icon" :loading="fetchingArticleSource" @click="handleFetchArticleSource">
-                  <SiteIcon name="fetch" :size="16" class="button-icon" />
-                  <span>抓取文章来源正文</span>
-                </el-button>
-              </div>
-
-              <el-alert
-                title="如果没有文章来源 Token，也可以完全跳过这一步，直接在上方粘贴正文使用。"
-                class="panel-note-alert"
-                type="info"
-                :closable="false"
-                show-icon
-              />
-            </div>
-          </div>
-        </el-card>
+            </div>\n        </div>\n        </el-card>
       </div>
 
       <div class="assistant-right-column">
@@ -192,7 +159,6 @@ import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
 import { summarizeBlogArticle, getAiRuntimeInfo } from '@/api/ai'
-import { fetchYuqueDocByUrl, getYuqueRuntimeInfo } from '@/api/yuque'
 import { usePostStore } from '@/stores/post'
 
 const route = useRoute()
@@ -201,18 +167,15 @@ const postStore = usePostStore()
 const { posts } = storeToRefs(postStore)
 
 const selectedPostId = ref()
-const ArticleSourceDocUrl = ref('')
 const articleTitle = ref('')
 const articleContent = ref('')
 const sourceUrl = ref('')
 const summaryStyle = ref('concise')
 const summaryResult = ref('')
 const loading = ref(false)
-const fetchingArticleSource = ref(false)
 const usedFallback = ref(false)
 
 const runtimeInfo = getAiRuntimeInfo()
-const ArticleSourceRuntimeInfo = getYuqueRuntimeInfo()
 const runtimeAlert = computed(() => {
   if (runtimeInfo.mode === 'local') {
     return '你可以先体验页面流程，后续把 LongCat API Key 配进去即可切换到真实总结。'
@@ -227,14 +190,12 @@ function fillFromPost(post) {
   }
 
   selectedPostId.value = post.id
-  ArticleSourceDocUrl.value = post.ArticleSourceUrl
   articleTitle.value = post.title
   articleContent.value = [
     `文章分类：${post.category}`,
     `文章摘要：${post.summary}`,
     `文章标签：${post.tags.join(' / ')}`
   ].join('\n')
-  sourceUrl.value = post.ArticleSourceUrl
 }
 
 function handleSelectPost(postId) {
@@ -244,7 +205,6 @@ function handleSelectPost(postId) {
 
 function handleReset() {
   selectedPostId.value = undefined
-  ArticleSourceDocUrl.value = ''
   articleTitle.value = ''
   articleContent.value = ''
   sourceUrl.value = ''
@@ -252,26 +212,6 @@ function handleReset() {
   usedFallback.value = false
 }
 
-async function handleFetchArticleSource() {
-  if (!ArticleSourceDocUrl.value.trim()) {
-    ElMessage.warning('请先输入文章来源文档链接。')
-    return
-  }
-
-  fetchingArticleSource.value = true
-
-  try {
-    const result = await fetchYuqueDocByUrl(ArticleSourceDocUrl.value)
-    articleTitle.value = result.title || articleTitle.value
-    articleContent.value = result.bodyText || articleContent.value
-    sourceUrl.value = result.sourceUrl
-    ElMessage.success('文章来源正文抓取成功，已自动填入正文内容。')
-  } catch (error) {
-    ElMessage.error(error?.message || '文章来源正文抓取失败，请检查链接、Token 或代理配置。')
-  } finally {
-    fetchingArticleSource.value = false
-  }
-}
 
 async function handleSummarize() {
   if (!articleTitle.value.trim() || !articleContent.value.trim()) {
@@ -304,5 +244,6 @@ onMounted(async () => {
   }
 })
 </script>
+
 
 
