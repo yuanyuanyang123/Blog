@@ -226,7 +226,7 @@ export const usePostStore = defineStore('post', {
     loading: false,
     lastLoadedAt: '',
     page: 0,
-    pageSize: 6,
+    pageSize: 4,
     totalPages: 0,
     totalElements: 0
   }),
@@ -267,3 +267,4 @@ export const usePostStore = defineStore('post', {
     }
   }
 })
+
