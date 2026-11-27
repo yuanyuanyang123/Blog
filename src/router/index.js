@@ -4,6 +4,20 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
 const routes = [
   {
+    path: '/admin',
+    component: () => import('@/layouts/AdminLayout.vue'),
+    meta: { requiresAdmin: true },
+    children: [
+      { path: '', redirect: '/admin/dashboard' },
+      { path: 'dashboard', component: () => import('@/views/StatisticsView.vue'), meta: { title: '数据看板' } },
+      { path: 'posts', component: () => import('@/views/AdminView.vue'), props: { section: 'posts' }, meta: { title: '文章管理' } },
+      { path: 'projects', component: () => import('@/views/AdminView.vue'), props: { section: 'projects' }, meta: { title: '项目管理' } },
+      { path: 'skills', component: () => import('@/views/AdminView.vue'), props: { section: 'skills' }, meta: { title: '技能管理' } },
+      { path: 'site', component: () => import('@/views/AdminSiteView.vue'), meta: { title: '介绍与站点设置' } },
+      { path: 'account', component: () => import('@/views/AdminAccountView.vue'), meta: { title: '账号设置' } }
+    ]
+  },
+  {
     path: '/',
     component: DefaultLayout,
     children: [
@@ -73,14 +87,7 @@ const routes = [
         component: () => import('@/views/AuthView.vue'),
         meta: { title: '登录与注册' }
       },
-      {
-        path: 'admin',
-        name: 'admin',
-        component: () => import('@/views/AdminView.vue'),
-        meta: {
-          title: '内容管理中心', requiresAdmin: true
-        }
-      }
+
     ]
   }
 ]

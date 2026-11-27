@@ -2,10 +2,10 @@
   <div class="home-v2">
     <section class="home-hero">
       <div class="hero-main">
-        <div class="availability"><span></span>正在寻找 Python / 前端开发机会</div>
+        <div class="availability"><span></span>{{ site.availability }}</div>
         <p class="hero-kicker">FULL-STACK DEVELOPER · PERSONAL LAB</p>
-        <h1>把想法做成<br><em>真实可用的产品</em></h1>
-        <p class="hero-lead">你好，我是缘缘。一名前端开发者，也在持续深入 Python 与 FastAPI。这里记录我的项目实践、技术文章，以及正在迭代的 AI 内容工具。</p>
+        <h1>{{ site.heroTitle }}</h1>
+        <p class="hero-lead">{{ site.introduction }}</p>
         <div class="hero-actions">
           <router-link to="/projects" class="primary-action">查看项目作品 <span>↗</span></router-link>
           <router-link to="/resume" class="secondary-action">了解我的经历</router-link>
@@ -69,6 +69,7 @@
 </template>
 
 <script setup>
+import { site } from '@/stores/site'
 import { onMounted, reactive, ref } from 'vue'
 import SiteIcon from '@/components/SiteIcon.vue'
 import request from '@/utils/request'

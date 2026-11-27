@@ -1,0 +1,37 @@
+"""公开站点信息与管理员编辑接口。"""
+import json
+from fastapi import APIRouter, Depends
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.orm import Session
+from ..core.auth import require_admin
+from ..core.database import get_db
+from ..core.responses import ok
+from ..models import SiteSettings
+
+router = APIRouter(prefix='/api/v1')
+
+class SitePayload(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    siteName: str = Field(default='缘缘小屋', min_length=1, max_length=60)
+    subtitle: str = Field(default='个人作品、博客文章与 AI 助手展示站', max_length=160)
+    heroTitle: str = Field(default='把想法做成真实可用的产品', max_length=100)
+    introduction: str = Field(default='你好，我是缘缘。专注 Vue 生态、医疗信息化与 AI 应用开发。', max_length=2000)
+    availability: str = Field(default='正在寻找前端开发机会', max_length=120)
+    education: str = Field(default='桂林电子科技大学 · 网络工程（软件方向） · 全日制本科', max_length=1000)
+    direction: str = Field(default='前端开发工程师、Web 开发工程师', max_length=1000)
+    strengths: str = Field(default='具有医疗信息化与 AI 应用项目经验，注重组件复用、性能优化和协作。', max_length=2000)
+
+@router.get('/site')
+def get_site(db: Session = Depends(get_db)):
+    row = db.get(SiteSettings, 1)
+    return ok(SitePayload.model_validate(json.loads(row.content) if row else {}).model_dump())
+
+@router.put('/admin/site', dependencies=[Depends(require_admin)])
+def update_site(body: SitePayload, db: Session = Depends(get_db)):
+    row = db.get(SiteSettings, 1)
+    if row is None:
+        row = SiteSettings(id=1)
+        db.add(row)
+    row.content = body.model_dump_json()
+    db.commit()
+    return ok(body.model_dump())

@@ -7,7 +7,7 @@ from sqlalchemy import select, delete
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from ..core.database import get_db
-from ..core.auth import bearer, current_user, hash_password, verify_password, token_hash
+from ..core.auth import bearer, current_user, require_admin, hash_password, verify_password, token_hash
 from ..core.responses import ok
 from ..models import User, LoginSession
 
@@ -20,6 +20,30 @@ class Credentials(BaseModel):
 
 def profile(user):
     return {"id": user.id, "username": user.username, "role": user.role}
+
+
+class AccountUpdate(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    username: str = Field(pattern=r'^[a-zA-Z0-9_]{3,32}$')
+    current_password: str = Field(min_length=1, max_length=128)
+    new_password: str | None = Field(default=None, min_length=10, max_length=128)
+
+
+@router.put('/account')
+def update_account(body: AccountUpdate, user: User = Depends(require_admin), db: Session = Depends(get_db)):
+    if not verify_password(body.current_password, user.password_hash):
+        raise HTTPException(400, '当前密码不正确')
+    user.username = body.username.lower()
+    if body.new_password:
+        user.password_hash = hash_password(body.new_password)
+    # 修改账号信息后撤销所有旧会话，要求重新登录。
+    db.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, '用户名已存在')
+    return ok(message='账号已更新，请重新登录')
 
 @router.post("/register", status_code=201)
 def register(body: Credentials, db: Session = Depends(get_db)):

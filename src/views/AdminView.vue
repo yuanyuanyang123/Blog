@@ -2,8 +2,8 @@
   <section class="admin-page">
     <header class="admin-header">
       <div>
-        <p class="eyebrow">CONTENT OPERATIONS</p>
-        <h1>内容管理中心</h1>
+        <p class="eyebrow">内容工作区</p>
+        <h1>{{ activeLabel }}管理</h1>
         <p>集中维护文章、项目经历和专业技能，保存后立即同步到 MySQL。</p>
       </div>
       <el-button type="primary" @click="openCreate">新建{{ activeLabel }}</el-button>
@@ -70,6 +70,7 @@
           <div class="form-grid"><el-form-item label="项目名称" prop="name"><el-input v-model="form.name" /></el-form-item><el-form-item label="项目标识"><el-input v-model="form.slug" /></el-form-item></div>
           <el-form-item label="技术栈"><el-input v-model="form.techStack" placeholder="Python 3.12, FastAPI 3, MySQL 8" /></el-form-item>
           <el-form-item label="项目简介"><el-input v-model="form.summary" type="textarea" :rows="3" /></el-form-item>
+          <div class="form-grid"><el-form-item label="开始日期"><el-date-picker v-model="form.startDate" value-format="YYYY-MM-DD" type="date" /></el-form-item><el-form-item label="结束日期"><el-date-picker v-model="form.endDate" value-format="YYYY-MM-DD" type="date" placeholder="留空表示至今" /></el-form-item></div>
           <el-form-item label="项目职责与亮点"><el-input v-model="form.content" type="textarea" :rows="6" /></el-form-item>
           <div class="form-grid"><el-form-item label="仓库地址"><el-input v-model="form.repoUrl" /></el-form-item><el-form-item label="演示地址"><el-input v-model="form.demoUrl" /></el-form-item></div>
           <el-checkbox v-model="form.published">公开展示</el-checkbox><el-checkbox v-model="form.featured">精选项目</el-checkbox>
@@ -92,7 +93,8 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import * as api from '@/api/admin'
 
-const active=ref('posts'), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
+const props = defineProps({ section: { type: String, default: 'posts' } })
+const active=ref(props.section), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
 const posts=ref([]), projects=ref([]), skills=ref([])
 const form=reactive({})
 const statusText={DRAFT:'草稿',PUBLISHED:'已发布',OFFLINE:'已下线'}
@@ -126,6 +128,8 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
+.admin-tabs :deep(.el-tabs__header){display:none}
+
 .admin-page{max-width:1180px;margin:0 auto;padding:28px 18px 56px}.admin-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}.admin-header h1{margin:4px 0 8px;font-size:30px;color:#2f241f}.admin-header p{margin:0;color:#776861}.eyebrow{font-size:12px;font-weight:700;color:#b45f2d!important}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #eadfd8;background:#fff;margin-bottom:22px}.metric-strip div{padding:18px 22px;border-right:1px solid #eadfd8}.metric-strip div:last-child{border:0}.metric-strip strong{display:block;font-size:26px;color:#2f241f}.metric-strip span{font-size:13px;color:#8b7970}.admin-tabs{background:#fff;border:1px solid #eadfd8;padding:8px 20px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.admin-header{align-items:flex-start;flex-direction:column}.metric-strip{grid-template-columns:repeat(2,1fr)}.metric-strip div:nth-child(2){border-right:0}.form-grid{grid-template-columns:1fr}}
 </style>
 

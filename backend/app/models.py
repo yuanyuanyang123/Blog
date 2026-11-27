@@ -71,6 +71,12 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(16), default="user", nullable=False)
 
 
+class SiteSettings(Base):
+    __tablename__ = 'site_settings'
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+
+
 class LoginSession(Base):
     __tablename__ = "login_sessions"
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)

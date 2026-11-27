@@ -22,28 +22,28 @@
             <span class="item-icon-badge"><SiteIcon name="user" :size="18" /></span>
             <h3>基本信息</h3>
           </div>
-          <p>缘缘小屋，专注 Vue 生态与中后台前端开发，也持续写作和整理个人知识体系。</p>
+          <p>{{ site.introduction }}</p>
         </div>
         <div class="about-item">
           <div class="item-heading">
             <span class="item-icon-badge"><SiteIcon name="education" :size="18" /></span>
             <h3>教育背景</h3>
           </div>
-          <p>计算机相关专业毕业，具备扎实的前端基础和良好的产品协作意识。</p>
+          <p>{{ site.education }}</p>
         </div>
         <div class="about-item">
           <div class="item-heading">
             <span class="item-icon-badge"><SiteIcon name="target" :size="18" /></span>
             <h3>求职方向</h3>
           </div>
-          <p>前端开发工程师、Web 开发工程师、可视化或内容平台方向岗位。</p>
+          <p>{{ site.direction }}</p>
         </div>
         <div class="about-item">
           <div class="item-heading">
             <span class="item-icon-badge"><SiteIcon name="spark" :size="18" /></span>
             <h3>个人特点</h3>
           </div>
-          <p>注重代码结构、页面体验和长期维护性，也善于把复杂信息整理成清晰内容。</p>
+          <p>{{ site.strengths }}</p>
         </div>
       </div>
     </el-card>
@@ -51,6 +51,7 @@
 </template>
 
 <script setup>
+import { site } from '@/stores/site'
 import SiteIcon from '@/components/SiteIcon.vue'
 </script>
 

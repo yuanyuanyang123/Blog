@@ -4,8 +4,8 @@
       <router-link to="/" class="brand-block brand-link">
         <span class="brand-badge">YY</span>
         <div>
-          <p class="brand-title">{{ appStore.siteName }}</p>
-          <p class="brand-subtitle">个人作品、博客文章与 AI 助手展示站</p>
+          <p class="brand-title">{{ site.siteName }}</p>
+          <p class="brand-subtitle">{{ site.subtitle }}</p>
         </div>
       </router-link>
 
@@ -27,7 +27,7 @@
           :class="{ 'is-active': route.path === '/admin' }"
         >
           <SiteIcon name="project" :size="16" class="nav-link-icon" />
-          <span>内容管理</span>
+          <span>进入后台</span>
         </router-link>
         <router-link v-if="!auth.user" to="/login" class="nav-menu-link">登录 / 注册</router-link>
         <button v-else class="nav-menu-link" @click="logout">退出登录（{{ auth.user.username }}）</button>
@@ -39,7 +39,7 @@
     </main>
 
     <footer class="shell-footer">
-      <span>{{ appStore.siteName }}</span>
+      <span>{{ site.siteName }}</span>
       <span>GitHub 项目：<a href="https://github.com/yuanyuanyang123/Blog.git" target="_blank" rel="noreferrer">github.com/yuanyuanyang123/Blog.git</a></span>
     </footer>
 
@@ -66,10 +66,11 @@ import { computed, onMounted } from 'vue'
 import { auth, refreshUser, signOut } from '@/stores/auth'
 import { useRoute, useRouter } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
+import { site, loadSite } from '@/stores/site'
 import { useAppStore } from '@/stores/app'
 
 const router = useRouter()
-onMounted(() => { refreshUser().catch(() => {}) })
+onMounted(() => { refreshUser().catch(() => {}); loadSite().catch(() => {}) })
 async function logout() {
   try { await signOut(); await router.replace('/blog') } catch { /* 错误由拦截器显示。 */ }
 }

@@ -62,6 +62,20 @@ async def main():
     admin = result['data']['token']
     assert (await request('GET', '/api/v1/admin/posts', token=admin))[0] == 200
     assert (await request('PUT', '/api/v1/admin/skills/1', {'name': '测试技能'}, admin))[0] == 200
+    assert (await request('PUT', '/api/v1/admin/site', {'siteName': '测试站点'}, reader))[0] == 403
+    assert (await request('PUT', '/api/v1/admin/site', {'siteName': '测试站点'}, admin))[0] == 200
+    assert (await request('GET', '/api/v1/site'))[1]['data']['siteName'] == '测试站点'
+    account = {'username': 'newadmin', 'current_password': 'Admin-test-12345', 'new_password': 'New-password-12345'}
+    assert (await request('PUT', '/api/v1/auth/account', account, reader))[0] == 403
+    assert (await request('PUT', '/api/v1/auth/account', {**account, 'current_password': 'wrong'}, admin))[0] == 400
+    assert (await request('PUT', '/api/v1/auth/account', {**account, 'username': 'reader'}, admin))[0] == 409
+    assert (await request('GET', '/api/v1/auth/me', token=admin))[0] == 200
+    assert (await request('PUT', '/api/v1/auth/account', account, admin))[0] == 200
+    assert (await request('GET', '/api/v1/auth/me', token=admin))[0] == 401
+    assert (await request('POST', '/api/v1/auth/login', {'username': 'newadmin', 'password': 'Admin-test-12345'}))[0] == 401
+    status, result = await request('POST', '/api/v1/auth/login', {'username': 'newadmin', 'password': 'New-password-12345'})
+    assert status == 200
+    admin = result['data']['token']
     assert (await request('POST', '/api/v1/auth/logout', token=admin))[0] == 200
     assert (await request('GET', '/api/v1/admin/posts', token=admin))[0] == 401
     assert (await request('GET', '/api/v1/auth/me', token='伪造'.encode().hex()))[0] == 401
