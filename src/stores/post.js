@@ -232,6 +232,22 @@ export const usePostStore = defineStore('post', {
   }),
   getters: {
     articleCount: (state) => state.totalElements || state.posts.length,
+    categories: (state) => {
+      const counts = new Map()
+      state.posts.forEach((post) => {
+        const name = post.category || '未分类'
+        counts.set(name, (counts.get(name) || 0) + 1)
+      })
+      return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, count]) => ({ name, count }))
+    },
+    archives: (state) => {
+      const counts = new Map()
+      state.posts.forEach((post) => {
+        const month = post.date ? post.date.slice(0, 7) : ''
+        if (month) counts.set(month, (counts.get(month) || 0) + 1)
+      })
+      return [...counts.entries()].sort((a, b) => b[0].localeCompare(a[0])).map(([month, count]) => ({ label: month.slice(0, 4) + " 年 " + Number(month.slice(5)) + " 月", count }))
+    },
     totalViews: (state) => state.posts.reduce((total, post) => total + post.views, 0)
   },
   actions: {
@@ -267,4 +283,8 @@ export const usePostStore = defineStore('post', {
     }
   }
 })
+
+
+
+
 
