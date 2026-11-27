@@ -106,7 +106,7 @@
                   <span>查看原文</span>
                 </a>
               </div>
-            </div>\n        </div>\n        </el-card>
+            </div></div></el-card>
       </div>
 
       <div class="assistant-right-column">
