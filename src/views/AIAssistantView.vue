@@ -3,10 +3,10 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>默认支持手动粘贴正文，也支持文章来源抓取后总结。</h1>
+        <h1>默认支持手动粘贴正文，也支持手动粘贴正文后总结。</h1>
         <p class="hero-description">
           最推荐的用法仍然是直接粘贴博客正文、摘要或笔记内容，再交给 LongCat 总结。
-          文章来源抓取作为可选增强保留，不影响你先直接使用。
+          直接粘贴正文即可使用。
         </p>
       </div>
 
@@ -37,9 +37,9 @@
                   <span class="title-icon-badge">
                     <SiteIcon name="ai" :size="20" />
                   </span>
-                  <span>AI 总结与文章来源抓取</span>
+                  <span>AI 文章总结</span>
                 </h2>
-                <p class="section-subtitle">左侧统一完成正文输入、文章来源抓取和总结操作</p>
+                <p class="section-subtitle">左侧输入正文并生成总结</p>
               </div>
             </div>
           </template>
@@ -83,7 +83,7 @@
                 v-model="articleContent"
                 type="textarea"
                 :rows="12"
-                placeholder="推荐直接粘贴博客正文、文章摘要、文章来源正文或笔记内容"
+                placeholder="推荐直接粘贴博客正文、文章摘要、正文或笔记内容"
               />
 
               <div class="assistant-actions">
@@ -128,7 +128,7 @@
           <div class="summary-output">
             <el-empty
               v-if="!summaryResult"
-              description="先在左侧输入正文内容，或抓取文章来源正文，再点击“开始 LongCat 总结”即可。"
+              description="先在左侧输入正文内容，或抓取正文，再点击“开始 LongCat 总结”即可。"
             />
 
             <template v-else>
@@ -244,6 +244,7 @@ onMounted(async () => {
   }
 })
 </script>
+
 
 
 

@@ -28,3 +28,4 @@ onMounted(async()=>{loading.value=true;try{post.value=await request.get(`/posts/
 <style scoped>
 .post-detail{max-width:850px;margin:0 auto;padding:34px 22px 70px}.post-detail header{padding:34px 0 25px;border-bottom:1px solid #eadfd8}.post-detail h1{font-size:36px;line-height:1.25;margin:16px 0;color:#2f241f}.post-detail header p{font-size:17px;line-height:1.8;color:#6e5e56}.post-meta,.tags{display:flex;gap:16px;color:#907c72}.tags{margin:22px 0}.post-content{white-space:pre-wrap;line-height:1.9;font-size:16px;color:#3f3530;background:#fff;padding:30px;border:1px solid #eadfd8}@media(max-width:640px){.post-detail h1{font-size:28px}.post-content{padding:20px}}
 </style>
+

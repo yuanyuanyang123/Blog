@@ -45,3 +45,4 @@ async function submit() {
 <style scoped>
 .auth-panel{max-width:460px;margin:40px auto;padding:30px;background:#fffaf5;border:1px solid #eadfd8;border-radius:20px}.auth-panel p{color:#776861;line-height:1.7}form{display:grid;gap:12px}input,button{padding:12px;border:1px solid #d6c4b8;border-radius:8px;font:inherit;min-width:0}button{background:#9d552e;color:white;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
 </style>
+

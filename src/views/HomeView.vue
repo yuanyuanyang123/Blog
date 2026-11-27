@@ -64,7 +64,7 @@
       </div>
     </section>
 
-    <section class="ai-banner"><div class="ai-orbit"><span>AI</span><i></i><i></i></div><div><p>AI WORKSPACE</p><h2>让内容整理更聪明一点</h2><span>粘贴文章或导入文章来源内容，快速生成摘要、要点和传播文案。</span></div><router-link to="/ai-assistant">立即体验 <b>↗</b></router-link></section>
+    <section class="ai-banner"><div class="ai-orbit"><span>AI</span><i></i><i></i></div><div><p>AI WORKSPACE</p><h2>让内容整理更聪明一点</h2><span>粘贴文章或导入文章内容，快速生成摘要、要点和传播文案。</span></div><router-link to="/ai-assistant">立即体验 <b>↗</b></router-link></section>
   </div>
 </template>
 
@@ -85,5 +85,6 @@ onMounted(async()=>{const result=await Promise.allSettled([request.get('/project
 @media(max-width:960px){.home-hero{grid-template-columns:1fr}.code-panel{min-height:440px}.hero-main{padding:55px 40px}.capability-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.project-card:first-child{grid-row:auto}.project-card:first-child .project-visual{height:260px}.knowledge-section{grid-template-columns:1fr}.ai-banner{grid-template-columns:90px 1fr}.ai-banner>a{grid-column:2}}
 @media(max-width:640px){.home-v2{gap:48px}.hero-main{padding:42px 24px}.hero-main h1{font-size:40px}.hero-facts{grid-template-columns:repeat(2,1fr)}.code-panel pre{padding:35px 22px;font-size:13px}.tech-marquee{justify-content:flex-start;overflow-x:auto}.section-heading{align-items:flex-start;flex-direction:column}.knowledge-section{padding:30px 22px;gap:30px}.ai-banner{grid-template-columns:1fr;padding:32px 24px}.ai-orbit{display:none}.ai-banner>a{grid-column:auto;width:max-content}}
 </style>
+
 
 
