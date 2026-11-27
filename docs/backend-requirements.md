@@ -64,7 +64,7 @@
 - 查看访问、搜索、互动和 AI 任务统计。
 - 配置 AI 服务、文章来源同步和限流策略。
 
-权限实现采用 Spring Security + JWT。管理员接口统一要求 `ROLE_ADMIN`，普通用户接口要求登录，公开内容接口允许匿名访问。
+权限实现采用 FastAPI 权限依赖 + JWT。管理员接口统一要求 `ROLE_ADMIN`，普通用户接口要求登录，公开内容接口允许匿名访问。
 
 ## 5. 功能需求
 
@@ -177,15 +177,15 @@
 
 - Python 3.12
 - FastAPI 3.4
-- Spring MVC
-- Spring Security 6 + JWT
+- FastAPI 路由
+- FastAPI 权限依赖 6 + JWT
 - SQLAlchemy + QueryDSL
 - Bean Validation
 - MyBatis 可作为复杂报表查询补充
-- Spring Cache + Redis
-- Spring Scheduler + RabbitMQ（AI 和同步任务）
+- 应用缓存 + Redis
+- 定时任务 + RabbitMQ（AI 和同步任务）
 - Flyway 数据库迁移
-- OpenAPI 3 / springdoc
+- OpenAPI 3 / OpenAPI 文档
 - MapStruct
 - Lombok（仅用于减少样板代码）
 
@@ -381,6 +381,7 @@ GET  /api/v1/ai/import/{id}
 
 ## 14. 简历项目描述建议
 
-> 基于 Python 3.12、FastAPI 3、Spring Security、MySQL、Redis、RabbitMQ 构建个人品牌内容管理平台，负责设计用户认证、文章发布、版本管理、评论审核、内容搜索、AI 异步任务和访问统计模块；通过 Redis 缓存与幂等约束提升公开内容接口性能和一致性，使用 JWT 权限模型、接口限流、Markdown XSS 过滤及审计日志保障系统安全，配套 Docker Compose 和 GitHub Actions 完成部署与持续集成。
+> 基于 Python 3.12、FastAPI 3、FastAPI 权限依赖、MySQL、Redis、RabbitMQ 构建个人品牌内容管理平台，负责设计用户认证、文章发布、版本管理、评论审核、内容搜索、AI 异步任务和访问统计模块；通过 Redis 缓存与幂等约束提升公开内容接口性能和一致性，使用 JWT 权限模型、接口限流、Markdown XSS 过滤及审计日志保障系统安全，配套 Docker Compose 和 GitHub Actions 完成部署与持续集成。
+
 
 

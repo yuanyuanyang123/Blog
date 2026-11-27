@@ -60,8 +60,8 @@
     <el-dialog v-model="dialogVisible" :title="`${editingId ? '编辑' : '新建'}${activeLabel}`" width="min(720px, 92vw)" destroy-on-close>
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <template v-if="active === 'posts'">
-          <div class="form-grid"><el-form-item label="文章标题" prop="title"><el-input v-model="form.title" /></el-form-item><el-form-item label="文章标识" prop="slug"><el-input v-model="form.slug" placeholder="例如 spring-boot-guide" /></el-form-item></div>
-          <div class="form-grid"><el-form-item label="分类"><el-input v-model="form.category" /></el-form-item><el-form-item label="标签"><el-input v-model="form.tags" placeholder="Java,FastAPI,MySQL" /></el-form-item></div>
+          <div class="form-grid"><el-form-item label="文章标题" prop="title"><el-input v-model="form.title" /></el-form-item><el-form-item label="文章标识" prop="slug"><el-input v-model="form.slug" placeholder="例如 fastapi-guide" /></el-form-item></div>
+          <div class="form-grid"><el-form-item label="分类"><el-input v-model="form.category" /></el-form-item><el-form-item label="标签"><el-input v-model="form.tags" placeholder="Python,FastAPI,MySQL" /></el-form-item></div>
           <el-form-item label="摘要"><el-input v-model="form.summary" type="textarea" :rows="3" /></el-form-item>
           <el-form-item label="Markdown 正文"><el-input v-model="form.contentMd" type="textarea" :rows="9" /></el-form-item>
           <el-checkbox v-model="form.featured">设为精选文章</el-checkbox>
@@ -128,5 +128,6 @@ onMounted(loadAll)
 <style scoped>
 .admin-page{max-width:1180px;margin:0 auto;padding:28px 18px 56px}.admin-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}.admin-header h1{margin:4px 0 8px;font-size:30px;color:#2f241f}.admin-header p{margin:0;color:#776861}.eyebrow{font-size:12px;font-weight:700;color:#b45f2d!important}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #eadfd8;background:#fff;margin-bottom:22px}.metric-strip div{padding:18px 22px;border-right:1px solid #eadfd8}.metric-strip div:last-child{border:0}.metric-strip strong{display:block;font-size:26px;color:#2f241f}.metric-strip span{font-size:13px;color:#8b7970}.admin-tabs{background:#fff;border:1px solid #eadfd8;padding:8px 20px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.admin-header{align-items:flex-start;flex-direction:column}.metric-strip{grid-template-columns:repeat(2,1fr)}.metric-strip div:nth-child(2){border-right:0}.form-grid{grid-template-columns:1fr}}
 </style>
+
 
 
