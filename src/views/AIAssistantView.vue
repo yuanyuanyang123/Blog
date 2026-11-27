@@ -227,7 +227,7 @@ async function handleSummarize() {
     style: summaryStyle.value
   })
 
-  summaryResult.value = result.summary
+  summaryResult.value = String(result.summary || "").replace(/\\\\n/g, "`n")
   usedFallback.value = result.fallback
   loading.value = false
 }
@@ -244,6 +244,7 @@ onMounted(async () => {
   }
 })
 </script>
+
 
 
 
