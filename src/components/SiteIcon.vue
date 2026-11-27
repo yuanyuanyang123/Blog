@@ -36,6 +36,10 @@ const props = defineProps({
 })
 
 const iconMap = {
+  chart: {
+    viewBox: '0 0 24 24',
+    paths: [{ d: 'M3 3v18h18M7 17v-5M12 17V7M17 17V4' }]
+  },
   home: {
     viewBox: '0 0 24 24',
     paths: [

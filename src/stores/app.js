@@ -9,6 +9,7 @@ export const useAppStore = defineStore('app', {
       { label: '项目经历', path: '/projects', icon: 'project' },
       { label: '专业技能', path: '/skills', icon: 'skills' },
       { label: '个人博客文章', path: '/blog', icon: 'blog' },
+      { label: '数据统计', path: '/statistics', icon: 'chart' },
       { label: 'AI助手', path: '/ai-assistant', icon: 'ai' }
     ]
   })

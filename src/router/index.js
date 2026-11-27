@@ -8,6 +8,11 @@ const routes = [
     component: DefaultLayout,
     children: [
       {
+        path: 'statistics',
+        component: () => import('@/views/StatisticsView.vue'),
+        meta: { title: '数据统计' }
+      },
+      {
         path: '',
         name: 'home',
         component: () => import('@/views/HomeView.vue'),

@@ -12,6 +12,28 @@ from ..schemas import PageOutput, PostOutput, ProjectOutput, SkillOutput
 router = APIRouter(prefix="/api/v1")
 
 
+@router.get("/statistics")
+def statistics(db: Session = Depends(get_db)):
+    # 只读取公开文章的统计字段，不加载正文或暴露草稿。
+    rows = db.execute(select(Post.title, Post.category, Post.published_at, Post.view_count)
+                      .where(Post.status == PostStatus.PUBLISHED)).all()
+    categories, months = {}, {}
+    for row in rows:
+        category = (row.category or '').strip() or '未分类'
+        categories[category] = categories.get(category, 0) + 1
+        if row.published_at:
+            month = row.published_at.strftime('%Y-%m')
+            months[month] = months.get(month, 0) + 1
+    return ok({
+        'totalPosts': len(rows),
+        'totalViews': sum(row.view_count or 0 for row in rows),
+        'categories': [{'name': name, 'value': count} for name, count in sorted(categories.items())],
+        'months': [{'name': name, 'value': count} for name, count in sorted(months.items())],
+        'ranking': [{'name': row.title, 'value': row.view_count or 0}
+                    for row in sorted(rows, key=lambda row: row.view_count or 0, reverse=True)[:10]],
+    })
+
+
 @router.get("/posts")
 def list_posts(
     response: Response,
