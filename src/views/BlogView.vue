@@ -36,7 +36,7 @@
                   </span>
                   <span>最新文章</span>
                 </h2>
-                <p class="section-subtitle">共 {{ articleCount }} 篇内容，当前匹配 {{ filteredCount }} 篇，已展示 {{ displayedCount }} 篇</p>
+                <p class="section-subtitle">共 {{ articleCount }} 篇内容，当前第 {{ currentPage }} / {{ totalPages || 1 }} 页</p>
               </div>
               <div class="header-actions">
                 <span v-if="lastLoadedAt">更新于：{{ lastLoadedAt }}</span>
@@ -97,7 +97,7 @@
 
                 <h3>
                   <a
-                    :href="post.yuqueUrl"
+                    :href="post.articleUrl"
                     target="_blank"
                     rel="noreferrer"
                     class="article-title-link title-with-inline-icon"
@@ -121,7 +121,7 @@
 
                   <div class="article-action-buttons">
                     <a
-                      :href="post.yuqueUrl"
+                      :href="post.articleUrl"
                       target="_blank"
                       rel="noreferrer"
                       class="article-link-button action-with-icon"
@@ -137,12 +137,10 @@
                 </div>
               </article>
 
-              <div v-if="hasMorePosts" ref="loadMoreTrigger" class="article-load-more">
-                <el-button plain class="action-with-icon" @click="loadMorePosts">
-                  <SiteIcon name="spark" :size="16" class="button-icon" />
-                  <span>加载更多文章</span>
-                </el-button>
-                <p class="article-load-more-text">继续下滑会自动加载下一批内容</p>
+              <div class="article-pagination">
+                <el-button plain :disabled="currentPage <= 1 || loading" @click="changePage(currentPage - 1)">上一页</el-button>
+                <span>第 {{ currentPage }} / {{ totalPages || 1 }} 页</span>
+                <el-button plain :disabled="currentPage >= totalPages || loading" @click="changePage(currentPage + 1)">下一页</el-button>
               </div>
             </template>
           </div>
@@ -238,13 +236,11 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
 import { usePostStore } from '@/stores/post'
-
-const PAGE_SIZE = 6
 
 const router = useRouter()
 const postStore = usePostStore()
@@ -257,16 +253,15 @@ const {
   archives,
   profile,
   loading,
-  lastLoadedAt
+  lastLoadedAt,
+  page,
+  totalPages,
+  totalElements
 } = storeToRefs(postStore)
 
-const visibleCount = ref(PAGE_SIZE)
-const loadMoreTrigger = ref(null)
 const searchKeyword = ref('')
 
-let loadMoreObserver
-
-const articleCount = computed(() => postStore.articleCount)
+const articleCount = computed(() => totalElements.value || postStore.articleCount)
 const totalViews = computed(() => postStore.totalViews)
 const normalizedKeyword = computed(() => searchKeyword.value.trim().toLowerCase())
 const filteredPosts = computed(() => {
@@ -288,10 +283,8 @@ const filteredPosts = computed(() => {
     return searchText.includes(normalizedKeyword.value)
   })
 })
-const visiblePosts = computed(() => filteredPosts.value.slice(0, visibleCount.value))
-const filteredCount = computed(() => filteredPosts.value.length)
-const displayedCount = computed(() => visiblePosts.value.length)
-const hasMorePosts = computed(() => visibleCount.value < filteredPosts.value.length)
+const visiblePosts = computed(() => filteredPosts.value)
+const currentPage = computed(() => page.value + 1)
 
 function goToAiAssistant(post) {
   router.push({
@@ -302,80 +295,15 @@ function goToAiAssistant(post) {
   })
 }
 
-function loadMorePosts() {
-  if (!hasMorePosts.value) {
-    return
-  }
-
-  visibleCount.value = Math.min(visibleCount.value + PAGE_SIZE, posts.value.length)
+async function changePage(targetPage) {
+  if (targetPage < 1 || (totalPages.value && targetPage > totalPages.value)) return
+  await postStore.fetchPosts(targetPage - 1)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
-
-function destroyObserver() {
-  if (loadMoreObserver) {
-    loadMoreObserver.disconnect()
-    loadMoreObserver = undefined
-  }
-}
-
-function setupObserver() {
-  destroyObserver()
-
-  if (!hasMorePosts.value || !loadMoreTrigger.value || typeof IntersectionObserver === 'undefined') {
-    return
-  }
-
-  loadMoreObserver = new IntersectionObserver(
-    (entries) => {
-      if (entries[0]?.isIntersecting) {
-        loadMorePosts()
-      }
-    },
-    {
-      rootMargin: '220px 0px'
-    }
-  )
-
-  loadMoreObserver.observe(loadMoreTrigger.value)
-}
-
-watch(
-  () => posts.value.length,
-  async () => {
-    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
-    await nextTick()
-    setupObserver()
-  }
-)
-
-watch(
-  normalizedKeyword,
-  async () => {
-    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
-    await nextTick()
-    setupObserver()
-  }
-)
-
-watch(
-  hasMorePosts,
-  async () => {
-    await nextTick()
-    setupObserver()
-  }
-)
 
 onMounted(async () => {
   if (!posts.value.length) {
     await postStore.fetchPosts()
-  } else {
-    visibleCount.value = Math.min(PAGE_SIZE, filteredPosts.value.length)
   }
-
-  await nextTick()
-  setupObserver()
-})
-
-onBeforeUnmount(() => {
-  destroyObserver()
 })
 </script>

@@ -11,7 +11,7 @@ const blogSeedPosts = [
     readTime: '5 分钟',
     views: 286,
     tags: ['博客搭建', '日常记录'],
-    yuqueUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tosbt7/lu7lgpr56xk5f3zp'
+    articleUrl: '/blog'
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ const blogSeedPosts = [
     readTime: '7 分钟',
     views: 412,
     tags: ['TortoiseSVN', 'TortoiseGit'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/156462322?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/156462322?spm=1001.2014.3001.5501'
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ const blogSeedPosts = [
     readTime: '6 分钟',
     views: 368,
     tags: ['TypeScript', 'Vue3'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/158919398?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/158919398?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -44,7 +44,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -55,7 +55,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -66,7 +66,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -77,7 +77,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -88,7 +88,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -99,7 +99,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -110,7 +110,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -121,7 +121,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -132,7 +132,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -143,7 +143,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -154,7 +154,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -165,7 +165,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   },
   {
     id: 4,
@@ -176,7 +176,7 @@ const blogSeedPosts = [
     readTime: '4 分钟',
     views: 251,
     tags: ['Sourcetree', '成长'],
-    yuqueUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
+    articleUrl: 'https://blog.csdn.net/qq_67639015/article/details/145174339?spm=1001.2014.3001.5501'
   }
 ]
 
@@ -224,19 +224,26 @@ export const usePostStore = defineStore('post', {
       email: '3135192405@qq.com'
     },
     loading: false,
-    lastLoadedAt: ''
+    lastLoadedAt: '',
+    page: 0,
+    pageSize: 6,
+    totalPages: 0,
+    totalElements: 0
   }),
   getters: {
-    articleCount: (state) => state.posts.length,
+    articleCount: (state) => state.totalElements || state.posts.length,
     totalViews: (state) => state.posts.reduce((total, post) => total + post.views, 0)
   },
   actions: {
-    async fetchPosts() {
+    async fetchPosts(page = 0) {
       this.loading = true
 
       try {
-        const result = await getPostList()
+        const result = await getPostList(page, this.pageSize)
         const rows = result?.content || []
+        this.page = result?.number ?? page
+        this.totalPages = result?.totalPages || 0
+        this.totalElements = result?.totalElements || rows.length
         this.posts = rows.map((post) => ({
           ...post,
           renderId: `post-${post.id}`,
@@ -244,10 +251,13 @@ export const usePostStore = defineStore('post', {
           readTime: `${Math.max(1, Math.ceil((post.contentMd?.length || 300) / 500))} 分钟`,
           views: post.viewCount || 0,
           tags: post.tags ? post.tags.split(',').map((tag) => tag.trim()).filter(Boolean) : [],
-          yuqueUrl: post.slug ? `/blog/${post.slug}` : '#'
+          articleUrl: post.slug ? `/blog/${post.slug}` : '#'
         }))
       } catch (error) {
         this.posts = createBlogPosts()
+        this.page = 0
+        this.totalPages = Math.ceil(this.posts.length / this.pageSize)
+        this.totalElements = this.posts.length
       } finally {
         this.loading = false
         this.lastLoadedAt = new Date().toLocaleString('zh-CN', {

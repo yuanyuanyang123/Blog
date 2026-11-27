@@ -1,12 +1,12 @@
 import request from '@/utils/request'
 
-export function getPostList() {
+export function getPostList(page = 0, size = 6) {
   return request({
     url: '/posts',
     method: 'get',
     params: {
-      page: 0,
-      size: 20
+      page,
+      size
     }
   })
 }

@@ -1298,3 +1298,4 @@ a {
     display: none;
   }
 }
+.article-pagination{display:flex;align-items:center;justify-content:center;gap:18px;padding:26px 0 8px;color:var(--text-secondary);font-size:14px}.article-pagination .el-button{min-width:82px}
