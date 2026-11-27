@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from .core.config import get_settings
 from .core.database import Base, engine
 from .core.responses import error, ok
-from .routers import admin, public
+from .routers import admin, public, auth
 
 
 @asynccontextmanager
@@ -49,6 +49,7 @@ async def handle_validation(_: Request, exc: RequestValidationError):
 
 app.include_router(public.router)
 app.include_router(admin.router)
+app.include_router(auth.router)
 
 
 @app.get("/api/health")

@@ -10,7 +10,9 @@ from ..core.responses import ok
 from ..models import Post, PostStatus, Project, Skill
 from ..schemas import PostOutput, PostPayload, ProjectOutput, ProjectPayload, SkillOutput, SkillPayload
 
-router = APIRouter(prefix="/api/v1/admin")
+from ..core.auth import require_admin
+
+router = APIRouter(prefix="/api/v1/admin", dependencies=[Depends(require_admin)])
 
 
 def save(db: Session, entity):

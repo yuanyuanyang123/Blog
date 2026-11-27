@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { refreshUser } from '@/stores/auth'
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 
 const routes = [
@@ -63,11 +64,16 @@ const routes = [
         }
       },
       {
+        path: 'login',
+        component: () => import('@/views/AuthView.vue'),
+        meta: { title: '登录与注册' }
+      },
+      {
         path: 'admin',
         name: 'admin',
         component: () => import('@/views/AdminView.vue'),
         meta: {
-          title: '内容管理中心'
+          title: '内容管理中心', requiresAdmin: true
         }
       }
     ]
@@ -82,6 +88,15 @@ const router = createRouter({
       top: 0
     }
   }
+})
+
+router.beforeEach(async (to) => {
+  if (!to.matched.some(record => record.meta.requiresAdmin)) return true
+  try {
+    const user = await refreshUser()
+    if (!user) return '/login'
+    if (user.role !== 'admin') return '/blog'
+  } catch { return '/login' }
 })
 
 router.afterEach((to) => {

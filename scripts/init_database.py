@@ -28,7 +28,7 @@ def main() -> None:
     from backend.app import models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
-    print("数据库表初始化完成：posts、projects、skills")
+    print("数据库表初始化完成：posts、projects、skills、users、login_sessions")
 
 
 if __name__ == "__main__":

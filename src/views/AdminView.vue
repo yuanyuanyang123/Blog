@@ -82,7 +82,7 @@
           <el-checkbox v-model="form.published">公开展示</el-checkbox>
         </template>
       </el-form>
-      <template #footer><el-button @click="dialogVisible=false">取消</el-button><el-button type="primary" :loading="saving" @click="save">保存</el-button></template>
+      <template #footer><el-button @click="dialogVisible=false">取消</el-button><el-button type="primary" :loading="saving" @click="save(false)">{{ active === 'posts' ? '保存内容' : '保存' }}</el-button><el-button v-if="active === 'posts'" type="success" :loading="saving" @click="save(true)">保存并发布</el-button></template>
     </el-dialog>
   </section>
 </template>
@@ -105,7 +105,21 @@ async function loadAll(){loading.value=true;try{[posts.value,projects.value,skil
 const loadCurrent=()=>loadAll()
 function openCreate(){editingId.value=null;resetForm();dialogVisible.value=true}
 function openEdit(row){editingId.value=row.id;resetForm(row);dialogVisible.value=true}
-async function save(){await formRef.value.validate();saving.value=true;try{const map={posts:[api.createPost,api.updatePost],projects:[api.createProject,api.updateProject],skills:[api.createSkill,api.updateSkill]};const [create,update]=map[active.value];editingId.value?await update(editingId.value,{...form}):await create({...form});ElMessage.success('保存成功');dialogVisible.value=false;await loadAll()}finally{saving.value=false}}
+async function save(publish=false){
+  if(saving.value)return
+  await formRef.value.validate()
+  saving.value=true
+  try{
+    const map={posts:[api.createPost,api.updatePost],projects:[api.createProject,api.updateProject],skills:[api.createSkill,api.updateSkill]}
+    const [create,update]=map[active.value]
+    const result=editingId.value?await update(editingId.value,{...form}):await create({...form})
+    editingId.value=result.id
+    if(publish && active.value==='posts')await api.publishPost(result.id)
+    ElMessage.success(publish?'文章已保存并发布':'保存成功')
+    dialogVisible.value=false
+    await loadAll()
+  }finally{saving.value=false}
+}
 async function changePostStatus(row,publish){publish?await api.publishPost(row.id):await api.offlinePost(row.id);ElMessage.success(publish?'文章已发布':'文章已下线');await loadAll()}
 async function removeItem(row){await ElMessageBox.confirm(`确定删除“${row.title||row.name}”吗？删除后不可恢复。`,'删除确认',{type:'warning'});const fn={posts:api.deletePost,projects:api.deleteProject,skills:api.deleteSkill}[active.value];await fn(row.id);ElMessage.success('删除成功');await loadAll()}
 onMounted(loadAll)
