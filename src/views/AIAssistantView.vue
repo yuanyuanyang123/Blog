@@ -192,7 +192,7 @@ import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
 import { summarizeBlogArticle, getAiRuntimeInfo } from '@/api/ai'
-import { fetchArticleSourceDocByUrl, getArticleSourceRuntimeInfo } from '@/api/ArticleSource'
+import { fetchYuqueDocByUrl, getYuqueRuntimeInfo } from '@/api/yuque'
 import { usePostStore } from '@/stores/post'
 
 const route = useRoute()
@@ -212,7 +212,7 @@ const fetchingArticleSource = ref(false)
 const usedFallback = ref(false)
 
 const runtimeInfo = getAiRuntimeInfo()
-const ArticleSourceRuntimeInfo = getArticleSourceRuntimeInfo()
+const ArticleSourceRuntimeInfo = getYuqueRuntimeInfo()
 const runtimeAlert = computed(() => {
   if (runtimeInfo.mode === 'local') {
     return '你可以先体验页面流程，后续把 LongCat API Key 配进去即可切换到真实总结。'
@@ -261,7 +261,7 @@ async function handleFetchArticleSource() {
   fetchingArticleSource.value = true
 
   try {
-    const result = await fetchArticleSourceDocByUrl(ArticleSourceDocUrl.value)
+    const result = await fetchYuqueDocByUrl(ArticleSourceDocUrl.value)
     articleTitle.value = result.title || articleTitle.value
     articleContent.value = result.bodyText || articleContent.value
     sourceUrl.value = result.sourceUrl
@@ -304,4 +304,5 @@ onMounted(async () => {
   }
 })
 </script>
+
 
