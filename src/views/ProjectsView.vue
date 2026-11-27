@@ -10,13 +10,15 @@
               </span>
               <span>项目经历</span>
             </h1>
-            <p class="section-subtitle">选取几个代表性的项目方向进行展示</p>
+            <p class="section-subtitle">医疗信息化与 AI 应用项目实践</p>
           </div>
           <el-tag class="soft-tag">Projects</el-tag>
         </div>
       </template>
 
-      <div class="article-list">
+      <el-skeleton v-if="loading" :rows="6" animated />
+      <p v-if="failed">暂时无法连接服务器，以下展示简历中的项目。</p>
+      <div v-if="!loading" class="article-list">
         <article
           v-for="project in projects"
           :key="project.name"
@@ -25,15 +27,15 @@
           <div class="article-meta">
             <span class="meta-chip">
               <SiteIcon name="layers" :size="14" />
-              <span>{{ project.type }}</span>
+              <span>项目实践</span>
             </span>
             <span class="meta-chip">
               <SiteIcon name="skills" :size="14" />
-              <span>{{ project.stack }}</span>
+              <span>{{ project.techStack }}</span>
             </span>
             <span class="meta-chip">
               <SiteIcon name="compass" :size="14" />
-              <span>{{ project.period }}</span>
+              <span>{{ project.startDate?.slice(0, 7) || '未填写' }} — {{ project.endDate?.slice(0, 7) || '至今' }}</span>
             </span>
           </div>
 
@@ -41,11 +43,12 @@
             <SiteIcon name="project" :size="18" />
             <span>{{ project.name }}</span>
           </h3>
-          <p>{{ project.description }}</p>
+          <p>{{ project.summary }}</p>
 
+          <ul><li v-for="(line, index) in (project.content || '').split('\n').filter(Boolean)" :key="index" style="line-height:1.9;margin-bottom:8px">{{ line }}</li></ul>
           <div class="article-footer project-links">
             <a
-              :href="project.projectUrl"
+              v-if="project.demoUrl" :href="project.demoUrl"
               target="_blank"
               rel="noreferrer"
               class="article-link-button action-with-icon"
@@ -54,13 +57,13 @@
               <span>查看项目链接</span>
             </a>
             <a
-              :href="project.introUrl"
+              v-if="project.repoUrl" :href="project.repoUrl"
               target="_blank"
               rel="noreferrer"
               class="project-intro-link action-with-icon"
             >
               <SiteIcon name="read" :size="16" class="button-icon" />
-              <span>查看项目介绍</span>
+              <span>查看项目仓库</span>
             </a>
           </div>
         </article>
@@ -70,37 +73,16 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import SiteIcon from '@/components/SiteIcon.vue'
-
-const projects = [
-  {
-    name: '传统与非遗文化平台',
-    type: '前台系统',
-    stack: 'Vue3 + Vant UI + Pinia + 数据接口对接',
-    period: '2025.08 - 2025.12',
-    description: '移动端传统文化展示平台，集成检索、每日推荐、收藏及图片懒加载等功能。',
-    projectUrl: 'http://yuanyuan.sandbox.youyue.info',
-    introUrl: 'https://yuan3135192405.article-source.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/nhtoi8ok4ngpqzig'
-  },
-  {
-    name: '中医养生云平台',
-    type: '前后端结合',
-    stack: 'Vue3 + Element Plus + ECharts + 富文本编辑器',
-    period: '2025.01 - 2025.03',
-    description: 'FastAPI + Vue 实现的养生社区，包含论坛发帖、支付能力及数据可视化看板。',
-    projectUrl: 'https://www.article-source.com/yuanyuan/project/personal-site',
-    introUrl: 'https://www.article-source.com/yuanyuan/project/personal-site'
-  },
-  {
-    name: '数学教育互动平台',
-    type: '数据可视化',
-    stack: 'Vue3 + TypeScript + Pinia + Ant Design Vue',
-    period: '2024.12 - 2025.06',
-    description: '面向数学教育的可视化题库编辑系统，支持题型创建、编辑、判题及多版本数据兼容。',
-    projectUrl: 'https://elf-study-companion.huohua.com/download',
-    introUrl: 'https://yuan3135192405.article-source.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/rkg4azq0sga5x65d'
-  }
-]
+import request from '@/utils/request'
+import resume from '@/data/resume.json'
+const projects = ref([])
+const loading = ref(true)
+const failed = ref(false)
+onMounted(async () => {
+  try { projects.value = await request.get('/projects') }
+  catch { projects.value = resume.projects; failed.value = true }
+  finally { loading.value = false }
+})
 </script>
-
-
