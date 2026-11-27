@@ -43,7 +43,7 @@
             <span class="item-icon-badge"><SiteIcon name="project" :size="18" /></span>
             <h3>后端理解</h3>
           </div>
-          <p>了解 MySQL、Java、SpringBoot 与 Linux 基础，能够与后端顺畅协作，理解部署与接口设计流程。</p>
+          <p>了解 MySQL、Python、FastAPI 与 Linux 基础，能够与后端顺畅协作，理解部署与接口设计流程。</p>
         </div>
       </div>
     </el-card>
@@ -53,3 +53,5 @@
 <script setup>
 import SiteIcon from '@/components/SiteIcon.vue'
 </script>
+
+

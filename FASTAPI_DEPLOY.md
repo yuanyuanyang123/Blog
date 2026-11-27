@@ -7,7 +7,7 @@
 - 健康检查：`/api/health`
 - 本地接口文档：`http://127.0.0.1:8000/docs`
 
-原 Spring Boot 后端仍保留在项目外层的 `backend` 目录中，FastAPI 代码位于 `vue/backend`。
+原 FastAPI 后端仍保留在项目外层的 `backend` 目录中，FastAPI 代码位于 `vue/backend`。
 
 ## 一、开发环境
 
@@ -217,3 +217,4 @@ vercel --prod
 ## 七、当前上线限制
 
 当前 `/api/v1/admin/*` 管理接口与原项目保持兼容，尚未加入登录鉴权。正式公开网站前必须增加管理员登录和令牌校验，否则访客可以直接调用管理接口修改数据。
+

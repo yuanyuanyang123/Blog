@@ -2,10 +2,10 @@
   <div class="home-v2">
     <section class="home-hero">
       <div class="hero-main">
-        <div class="availability"><span></span>正在寻找 Java / 前端开发机会</div>
+        <div class="availability"><span></span>正在寻找 Python / 前端开发机会</div>
         <p class="hero-kicker">FULL-STACK DEVELOPER · PERSONAL LAB</p>
         <h1>把想法做成<br><em>真实可用的产品</em></h1>
-        <p class="hero-lead">你好，我是缘缘。一名前端开发者，也在持续深入 Java 与 Spring Boot。这里记录我的项目实践、技术文章，以及正在迭代的 AI 内容工具。</p>
+        <p class="hero-lead">你好，我是缘缘。一名前端开发者，也在持续深入 Python 与 FastAPI。这里记录我的项目实践、技术文章，以及正在迭代的 AI 内容工具。</p>
         <div class="hero-actions">
           <router-link to="/projects" class="primary-action">查看项目作品 <span>↗</span></router-link>
           <router-link to="/resume" class="secondary-action">了解我的经历</router-link>
@@ -18,13 +18,13 @@
         </div>
       </div>
       <aside class="code-panel">
-        <div class="code-toolbar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-file">DeveloperProfile.java</span><span class="code-live">LIVE</span></div>
+        <div class="code-toolbar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="code-file">DeveloperProfile.py</span><span class="code-live">LIVE</span></div>
         <pre><code><span class="code-purple">@Developer</span>
 <span class="code-blue">public class</span> <span class="code-yellow">YuanYuan</span> {
 
   <span class="code-gray">// 当前技术方向</span>
   <span class="code-blue">private final</span> String[] stack = {
-    <span class="code-green">"Vue 3"</span>, <span class="code-green">"Spring Boot"</span>,
+    <span class="code-green">"Vue 3"</span>, <span class="code-green">"FastAPI"</span>,
     <span class="code-green">"MySQL"</span>, <span class="code-green">"AI 应用"</span>
   };
 
@@ -36,13 +36,13 @@
       </aside>
     </section>
 
-    <section class="tech-marquee"><span>VUE.JS</span><i>✦</i><span>JAVA 17</span><i>✦</i><span>SPRING BOOT</span><i>✦</i><span>MYSQL</span><i>✦</i><span>REDIS</span><i>✦</i><span>ELEMENT PLUS</span><i>✦</i><span>REST API</span></section>
+    <section class="tech-marquee"><span>VUE.JS</span><i>✦</i><span>Python 3.12</span><i>✦</i><span>FastAPI</span><i>✦</i><span>MYSQL</span><i>✦</i><span>REDIS</span><i>✦</i><span>ELEMENT PLUS</span><i>✦</i><span>REST API</span></section>
 
     <section class="home-section">
       <header class="section-heading"><div><p>WHAT I BUILD</p><h2>不仅是页面，也关注完整业务闭环</h2></div><router-link to="/skills">查看全部能力 →</router-link></header>
       <div class="capability-grid">
         <article class="capability-card"><span class="card-index">01</span><SiteIcon name="layers" :size="30" /><h3>现代前端应用</h3><p>基于 Vue 3、Pinia 与 Element Plus 构建响应式业务界面，重视组件复用、状态管理与用户体验。</p><div class="skill-pills"><span>Vue 3</span><span>Vite</span><span>Pinia</span></div></article>
-        <article class="capability-card"><span class="card-index">02</span><SiteIcon name="api" :size="30" /><h3>Java 后端服务</h3><p>使用 Spring Boot、JPA 与 MySQL 设计 RESTful API，实现内容管理、数据持久化和业务校验。</p><div class="skill-pills"><span>Java 17</span><span>Spring Boot</span><span>JPA</span></div></article>
+        <article class="capability-card"><span class="card-index">02</span><SiteIcon name="api" :size="30" /><h3>Python 后端服务</h3><p>使用 FastAPI、SQLAlchemy 与 MySQL 设计 RESTful API，实现内容管理、数据持久化和业务校验。</p><div class="skill-pills"><span>Python 3.12</span><span>FastAPI</span><span>SQLAlchemy</span></div></article>
         <article class="capability-card dark-card"><span class="card-index">03</span><SiteIcon name="ai" :size="30" /><h3>AI 内容工作流</h3><p>把大模型能力接入真实业务场景，完成文章导入、摘要生成、标签建议与内容管理。</p><div class="skill-pills"><span>LLM API</span><span>Prompt</span><span>异步任务</span></div></article>
       </div>
     </section>
@@ -52,7 +52,7 @@
       <div class="project-grid">
         <article v-for="(project,index) in displayProjects" :key="project.id || project.name" class="project-card">
           <div class="project-visual" :class="`visual-${index + 1}`"><span class="project-number">0{{ index + 1 }}</span><div class="project-window"><span></span><span></span><span></span><div>{{ project.name }}</div></div></div>
-          <div class="project-copy"><p>{{ project.techStack || 'Vue 3 · Spring Boot · MySQL' }}</p><h3>{{ project.name }}</h3><span>{{ project.summary || '覆盖界面设计、业务接口、数据持久化与部署流程的完整项目实践。' }}</span><router-link to="/projects">查看项目详情 <b>↗</b></router-link></div>
+          <div class="project-copy"><p>{{ project.techStack || 'Vue 3 · FastAPI · MySQL' }}</p><h3>{{ project.name }}</h3><span>{{ project.summary || '覆盖界面设计、业务接口、数据持久化与部署流程的完整项目实践。' }}</span><router-link to="/projects">查看项目详情 <b>↗</b></router-link></div>
         </article>
       </div>
     </section>
@@ -64,7 +64,7 @@
       </div>
     </section>
 
-    <section class="ai-banner"><div class="ai-orbit"><span>AI</span><i></i><i></i></div><div><p>AI WORKSPACE</p><h2>让内容整理更聪明一点</h2><span>粘贴文章或导入语雀内容，快速生成摘要、要点和传播文案。</span></div><router-link to="/ai-assistant">立即体验 <b>↗</b></router-link></section>
+    <section class="ai-banner"><div class="ai-orbit"><span>AI</span><i></i><i></i></div><div><p>AI WORKSPACE</p><h2>让内容整理更聪明一点</h2><span>粘贴文章或导入文章来源内容，快速生成摘要、要点和传播文案。</span></div><router-link to="/ai-assistant">立即体验 <b>↗</b></router-link></section>
   </div>
 </template>
 
@@ -73,8 +73,8 @@ import { onMounted, reactive, ref } from 'vue'
 import SiteIcon from '@/components/SiteIcon.vue'
 import request from '@/utils/request'
 const metrics=reactive({projects:3,posts:6,skills:8})
-const fallbackProjects=[{name:'个人品牌内容管理平台',techStack:'Vue 3 · Spring Boot · MySQL',summary:'集成博客、项目、技能管理与 AI 内容助手的全栈个人站。'},{name:'传统文化移动平台',techStack:'Vue 3 · Vant · Pinia',summary:'面向移动端的文化内容展示、检索、收藏和每日推荐平台。'},{name:'数学教育互动平台',techStack:'Vue 3 · TypeScript · Ant Design',summary:'支持题型创建、可视化编辑、判题与多版本数据管理。'}]
-const fallbackPosts=[{title:'从静态博客到全栈内容平台',category:'项目复盘'},{title:'Spring Boot 与 Vue 的接口联调实践',category:'后端开发'},{title:'如何设计可维护的前端状态层',category:'前端开发'}]
+const fallbackProjects=[{name:'个人品牌内容管理平台',techStack:'Vue 3 · FastAPI · MySQL',summary:'集成博客、项目、技能管理与 AI 内容助手的全栈个人站。'},{name:'传统文化移动平台',techStack:'Vue 3 · Vant · Pinia',summary:'面向移动端的文化内容展示、检索、收藏和每日推荐平台。'},{name:'数学教育互动平台',techStack:'Vue 3 · TypeScript · Ant Design',summary:'支持题型创建、可视化编辑、判题与多版本数据管理。'}]
+const fallbackPosts=[{title:'从静态博客到全栈内容平台',category:'项目复盘'},{title:'FastAPI 与 Vue 的接口联调实践',category:'后端开发'},{title:'如何设计可维护的前端状态层',category:'前端开发'}]
 const displayProjects=ref(fallbackProjects),displayPosts=ref(fallbackPosts)
 const formatDate=(value)=>value?value.slice(0,10):'持续更新'
 onMounted(async()=>{const result=await Promise.allSettled([request.get('/projects'),request.get('/posts',{params:{page:0,size:3}}),request.get('/skills')]);if(result[0].status==='fulfilled'&&result[0].value.length){displayProjects.value=result[0].value.slice(0,3);metrics.projects=result[0].value.length}if(result[1].status==='fulfilled'){const rows=result[1].value.content||[];if(rows.length)displayPosts.value=rows.slice(0,3);metrics.posts=result[1].value.totalElements||rows.length}if(result[2].status==='fulfilled')metrics.skills=result[2].value.length})
@@ -85,3 +85,5 @@ onMounted(async()=>{const result=await Promise.allSettled([request.get('/project
 @media(max-width:960px){.home-hero{grid-template-columns:1fr}.code-panel{min-height:440px}.hero-main{padding:55px 40px}.capability-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.project-card:first-child{grid-row:auto}.project-card:first-child .project-visual{height:260px}.knowledge-section{grid-template-columns:1fr}.ai-banner{grid-template-columns:90px 1fr}.ai-banner>a{grid-column:2}}
 @media(max-width:640px){.home-v2{gap:48px}.hero-main{padding:42px 24px}.hero-main h1{font-size:40px}.hero-facts{grid-template-columns:repeat(2,1fr)}.code-panel pre{padding:35px 22px;font-size:13px}.tech-marquee{justify-content:flex-start;overflow-x:auto}.section-heading{align-items:flex-start;flex-direction:column}.knowledge-section{padding:30px 22px;gap:30px}.ai-banner{grid-template-columns:1fr;padding:32px 24px}.ai-orbit{display:none}.ai-banner>a{grid-column:auto;width:max-content}}
 </style>
+
+

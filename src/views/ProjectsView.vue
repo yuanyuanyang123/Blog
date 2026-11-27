@@ -80,16 +80,16 @@ const projects = [
     period: '2025.08 - 2025.12',
     description: '移动端传统文化展示平台，集成检索、每日推荐、收藏及图片懒加载等功能。',
     projectUrl: 'http://yuanyuan.sandbox.youyue.info',
-    introUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/nhtoi8ok4ngpqzig'
+    introUrl: 'https://yuan3135192405.article-source.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/nhtoi8ok4ngpqzig'
   },
   {
     name: '中医养生云平台',
     type: '前后端结合',
     stack: 'Vue3 + Element Plus + ECharts + 富文本编辑器',
     period: '2025.01 - 2025.03',
-    description: 'SpringBoot + Vue 实现的养生社区，包含论坛发帖、支付能力及数据可视化看板。',
-    projectUrl: 'https://www.yuque.com/yuanyuan/project/personal-site',
-    introUrl: 'https://www.yuque.com/yuanyuan/project/personal-site'
+    description: 'FastAPI + Vue 实现的养生社区，包含论坛发帖、支付能力及数据可视化看板。',
+    projectUrl: 'https://www.article-source.com/yuanyuan/project/personal-site',
+    introUrl: 'https://www.article-source.com/yuanyuan/project/personal-site'
   },
   {
     name: '数学教育互动平台',
@@ -98,7 +98,8 @@ const projects = [
     period: '2024.12 - 2025.06',
     description: '面向数学教育的可视化题库编辑系统，支持题型创建、编辑、判题及多版本数据兼容。',
     projectUrl: 'https://elf-study-companion.huohua.com/download',
-    introUrl: 'https://yuan3135192405.yuque.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/rkg4azq0sga5x65d'
+    introUrl: 'https://yuan3135192405.article-source.com/org-wiki-yuan3135192405-rfp6nk/tx0oic/rkg4azq0sga5x65d'
   }
 ]
 </script>
+
