@@ -7,6 +7,12 @@
         <div><p class="resume-eyebrow">关于我</p><h1>个人简历与专业技能</h1></div>
       </div>
       <p class="resume-lead">{{ site.introduction }}</p>
+      <dl class="resume-details" aria-label="个人信息">
+        <div v-for="item in profileItems" :key="item.label" class="resume-detail">
+          <dt><SiteIcon :name="item.icon" :size="16" /><span>{{ item.label }}</span></dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      </dl>
       <div class="resume-actions">
         <a href="#skills">查看专业技能 <span aria-hidden="true">↓</span></a>
         <router-link to="/projects">查看项目经历 <span aria-hidden="true">↗</span></router-link>
@@ -14,13 +20,6 @@
       </div>
       <img class="resume-photo" :src="resumePhoto" alt="个人简历证件照" width="250" height="336" />
     </header>
-
-    <section class="resume-facts" aria-label="个人信息">
-      <article v-for="item in profileItems" :key="item.label" class="resume-fact">
-        <div class="fact-label"><SiteIcon :name="item.icon" :size="18" /><h2>{{ item.label }}</h2></div>
-        <p>{{ item.value }}</p>
-      </article>
-    </section>
 
     <section id="skills" class="resume-skills" aria-labelledby="skills-title">
       <header class="skills-heading">
@@ -79,11 +78,11 @@ onMounted(async () => {
 .resume-actions a:first-child { background: #99542e; color: #fff; border-color: #99542e; }
 .resume-actions span { margin-left: 12px; }
 .resume-actions a:focus-visible { outline: 2px solid #99542e; outline-offset: 4px; }
-.resume-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.resume-fact { padding: 24px; border-radius: 18px; border: 1px solid #f0e2d5; background: #fffcf8; }
-.fact-label { display: flex; align-items: center; gap: 10px; color: #9b6949; }
-.fact-label h2 { margin: 0; font-size: 14px; font-weight: 600; }
-.resume-fact p { margin: 14px 0 0; font-size: 15px; line-height: 1.9; color: #65564d; }
+.resume-details { display: grid; gap: 12px; margin: 0 0 24px; }
+.resume-detail { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; font-size: 15px; line-height: 1.8; }
+.resume-detail dt { display: flex; align-items: baseline; gap: 8px; color: #9b6949; font-weight: 600; }
+.resume-detail dt svg { align-self: center; flex-shrink: 0; }
+.resume-detail dd { margin: 0; color: #65564d; overflow-wrap: anywhere; }
 .resume-skills { scroll-margin-top: 24px; padding: 32px; background: #fffcf8; border: 1px solid #fff; border-radius: 24px; }
 .skills-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 24px; }
 .skills-heading h2 { margin: 0; font-size: 26px; }
@@ -97,11 +96,12 @@ onMounted(async () => {
 .resume-skill p { margin: 0; color: #806f63; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
 .skills-notice { color: #946341; font-size: 14px; }
 @media (max-width: 800px) {
-  .resume-facts { grid-template-columns: 1fr; gap: 12px; }
   .resume-intro { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: start; gap: 28px; padding: 26px 22px; }
   .resume-skills { padding: 22px; }
 }
 @media (max-width: 560px) {
+  .resume-detail { grid-template-columns: 1fr; gap: 2px; font-size: 14px; }
+  .resume-details { gap: 12px; }
   .resume-intro { grid-template-columns: minmax(0, 1fr) 80px; gap: 14px; padding: 22px 18px; }
   .resume-photo { width: 80px; }
   .resume-heading h1 { font-size: 22px; }

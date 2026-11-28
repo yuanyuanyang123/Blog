@@ -3,9 +3,9 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>粘贴正文，一键总结。</h1>
+        <h1>聊问题，也能总结文章。</h1>
         <p class="hero-description">
-          登录后输入文章内容，快速提炼重点。
+          登录后提问交流，或粘贴文章快速提炼重点。
         </p>
       </div>
 
@@ -14,7 +14,7 @@
           <SiteIcon name="system" :size="14" />
           <span>运行状态</span>
         </span>
-        <h2>Groq 总结能力已接入</h2>
+        <h2>问答与文章总结</h2>
         <p>{{ runtimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
@@ -26,7 +26,12 @@
       </div>
     </section>
 
-    <section class="assistant-grid">
+    <el-radio-group v-model="mode" aria-label="助手模式">
+      <el-radio-button value="chat">聊天问答</el-radio-button>
+      <el-radio-button value="summary">文章总结</el-radio-button>
+    </el-radio-group>
+    <AiChatPanel v-show="mode === 'chat'" />
+    <section v-show="mode === 'summary'" class="assistant-grid">
       <div class="assistant-left-column">
         <el-card shadow="never" class="content-card assistant-panel assistant-merge-card">
           <template #header>
@@ -148,10 +153,12 @@ import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
 import SiteIcon from '@/components/SiteIcon.vue'
+import AiChatPanel from '@/components/AiChatPanel.vue'
 import { summarizeBlogArticle, getAiRuntimeInfo } from '@/api/ai'
 import { usePostStore } from '@/stores/post'
 
 const route = useRoute()
+const mode = ref(route.query.postId ? 'summary' : 'chat')
 const postStore = usePostStore()
 
 const { posts } = storeToRefs(postStore)
@@ -165,7 +172,7 @@ const summaryResult = ref('')
 const loading = ref(false)
 
 const runtimeInfo = getAiRuntimeInfo()
-const runtimeAlert = '登录后选择总结风格，输入正文即可生成摘要。'
+const runtimeAlert = '支持连续追问，也可切换到文章总结。'
 
 function fillFromPost(post) {
   if (!post) {

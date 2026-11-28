@@ -1,7 +1,7 @@
 """公开站点信息与管理员编辑接口。"""
 import json
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy.orm import Session
 from ..core.auth import require_admin
 from ..core.database import get_db
@@ -12,6 +12,21 @@ router = APIRouter(prefix='/api/v1')
 
 class SitePayload(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    githubUrl: str = Field(default='https://github.com/yuanyuanyang123/Blog', max_length=500)
+    otherProjectLabel: str = Field(default='其他项目', min_length=1, max_length=40)
+    otherProjectUrl: str = Field(default='http://yuanyuan.sandbox.youyue.info', max_length=500)
+
+    @field_validator('githubUrl', 'otherProjectUrl')
+    @classmethod
+    def validate_link(cls, value: str) -> str:
+        from urllib.parse import urlsplit
+        value = value.strip()
+        if value:
+            parsed = urlsplit(value)
+            if parsed.scheme not in {'https', 'http'} or not parsed.netloc or parsed.username or parsed.password:
+                raise ValueError('请填写有效的 http 或 https 网址')
+        return value
+
     siteName: str = Field(default='缘缘小屋', min_length=1, max_length=60)
     subtitle: str = Field(default='个人作品、博客文章与 AI 助手展示站', max_length=160)
     heroTitle: str = Field(default='把想法做成真实可用的产品', max_length=100)
