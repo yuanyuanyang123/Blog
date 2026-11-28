@@ -18,7 +18,12 @@
 
     <el-tabs v-model="active" class="admin-tabs" @tab-change="loadCurrent">
       <el-tab-pane label="文章管理" name="posts">
-        <el-table :data="posts" v-loading="loading" empty-text="暂无文章，点击右上角新建">
+        <div class="admin-search">
+          <el-input v-model="postKeyword" clearable aria-label="搜索文章" placeholder="搜索标题、摘要、分类或标签" />
+          <el-button :disabled="!postKeyword" @click="postKeyword = ''">重置</el-button>
+          <span role="status">共 {{ posts.length }} 篇，匹配 {{ filteredPosts.length }} 篇</span>
+        </div>
+        <el-table :data="filteredPosts" v-loading="loading" :empty-text="postKeyword.trim() ? '没有找到匹配的文章，请更换关键词或重置搜索' : '暂无文章，点击右上角新建'">
           <el-table-column prop="title" label="标题" min-width="220" />
           <el-table-column prop="category" label="分类" width="120" />
           <el-table-column prop="status" label="状态" width="110">
@@ -96,6 +101,13 @@ import * as api from '@/api/admin'
 const props = defineProps({ section: { type: String, default: 'posts' } })
 const active=ref(props.section), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
 const posts=ref([]), projects=ref([]), skills=ref([])
+const postKeyword = ref('')
+const filteredPosts = computed(() => {
+  const keyword = postKeyword.value.trim().toLocaleLowerCase()
+  if (!keyword) return posts.value
+  return posts.value.filter(post => [post.title, post.summary, post.category, post.tags]
+    .some(value => String(value ?? '').toLocaleLowerCase().includes(keyword)))
+})
 const form=reactive({})
 const statusText={DRAFT:'草稿',PUBLISHED:'已发布',OFFLINE:'已下线'}
 const activeLabel=computed(()=>({posts:'文章',projects:'项目',skills:'技能'}[active.value]))
@@ -128,6 +140,7 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
+.admin-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}.admin-search .el-input{flex:1;min-width:200px;max-width:500px}.admin-search span{color:#657d8f;font-size:14px}
 .admin-tabs :deep(.el-tabs__header){display:none}
 
 .admin-page{max-width:1180px;margin:0 auto;padding:28px 18px 56px}.admin-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}.admin-header h1{margin:4px 0 8px;font-size:30px;color:#2f241f}.admin-header p{margin:0;color:#776861}.eyebrow{font-size:12px;font-weight:700;color:#b45f2d!important}.metric-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #eadfd8;background:#fff;margin-bottom:22px}.metric-strip div{padding:18px 22px;border-right:1px solid #eadfd8}.metric-strip div:last-child{border:0}.metric-strip strong{display:block;font-size:26px;color:#2f241f}.metric-strip span{font-size:13px;color:#8b7970}.admin-tabs{background:#fff;border:1px solid #eadfd8;padding:8px 20px 20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.admin-header{align-items:flex-start;flex-direction:column}.metric-strip{grid-template-columns:repeat(2,1fr)}.metric-strip div:nth-child(2){border-right:0}.form-grid{grid-template-columns:1fr}}
