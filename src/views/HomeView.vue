@@ -39,7 +39,7 @@
     <section class="tech-marquee"><span>VUE.JS</span><i>✦</i><span>Python 3.12</span><i>✦</i><span>FastAPI</span><i>✦</i><span>MYSQL</span><i>✦</i><span>REDIS</span><i>✦</i><span>ELEMENT PLUS</span><i>✦</i><span>REST API</span></section>
 
     <section class="home-section">
-      <header class="section-heading"><div><p>WHAT I BUILD</p><h2>不仅是页面，也关注完整业务闭环</h2></div><router-link to="/skills">查看全部能力 →</router-link></header>
+      <header class="section-heading"><div><p>WHAT I BUILD</p><h2>不仅是页面，也关注完整业务闭环</h2></div><router-link to="/resume#skills">查看全部能力 →</router-link></header>
       <div class="capability-grid">
         <article class="capability-card"><span class="card-index">01</span><SiteIcon name="layers" :size="30" /><h3>现代前端应用</h3><p>基于 Vue 3、Pinia 与 Element Plus 构建响应式业务界面，重视组件复用、状态管理与用户体验。</p><div class="skill-pills"><span>Vue 3</span><span>Vite</span><span>Pinia</span></div></article>
         <article class="capability-card"><span class="card-index">02</span><SiteIcon name="api" :size="30" /><h3>Python 后端服务</h3><p>使用 FastAPI、SQLAlchemy 与 MySQL 设计 RESTful API，实现内容管理、数据持久化和业务校验。</p><div class="skill-pills"><span>Python 3.12</span><span>FastAPI</span><span>SQLAlchemy</span></div></article>

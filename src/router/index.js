@@ -53,7 +53,7 @@ const routes = [
       {
         path: 'skills',
         name: 'skills',
-        component: () => import('@/views/SkillsView.vue'),
+        redirect: { path: '/resume', hash: '#skills' },
         meta: {
           title: '专业技能'
         }
@@ -95,7 +95,8 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior() {
+  scrollBehavior(to) {
+    if (to.hash) return { el: to.hash, top: 24 }
     return {
       top: 0
     }
