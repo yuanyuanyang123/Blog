@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 export function getAiRuntimeInfo() {
-  return { mode: 'longcat', label: '登录后可使用 LongCat 文章总结' }
+  return { mode: 'groq', label: '登录后可使用 Groq 文章总结' }
 }
 
 export function summarizeBlogArticle(payload) {

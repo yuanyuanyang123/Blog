@@ -14,7 +14,7 @@
           <SiteIcon name="system" :size="14" />
           <span>运行状态</span>
         </span>
-        <h2>LongCat 总结能力已接入</h2>
+        <h2>Groq 总结能力已接入</h2>
         <p>{{ runtimeInfo.label }}</p>
         <el-alert
           :title="runtimeAlert"
@@ -88,7 +88,7 @@
               <div class="assistant-actions">
                 <el-button type="primary" class="action-with-icon" :loading="loading" @click="handleSummarize">
                   <SiteIcon name="spark" :size="16" class="button-icon" />
-                  <span>开始 LongCat 总结</span>
+                  <span>开始 Groq 总结</span>
                 </el-button>
                 <el-button plain class="action-with-icon" @click="handleReset">
                   <SiteIcon name="result" :size="16" class="button-icon" />
@@ -127,7 +127,7 @@
           <div class="summary-output">
             <el-empty
               v-if="!summaryResult"
-              description="先在左侧输入正文内容，再点击“开始 LongCat 总结”即可。"
+              description="先在左侧输入正文内容，再点击“开始 Groq 总结”即可。"
             />
 
             <template v-else>

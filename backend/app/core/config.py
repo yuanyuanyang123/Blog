@@ -14,8 +14,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    longcat_model: str = "LongCat-2.5"
-    longcat_api_key: SecretStr = SecretStr("")
+    groq_model: str = "qwen/qwen3.8-27b"
+    groq_api_key: SecretStr = SecretStr("")
 
     app_name: str = "个人博客 FastAPI 服务"
     environment: str = "development"
