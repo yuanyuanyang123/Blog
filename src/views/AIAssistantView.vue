@@ -3,10 +3,9 @@
     <section class="hero-banner">
       <div class="hero-copy">
         <p class="hero-tag">AI助手</p>
-        <h1>默认支持手动粘贴正文，也支持手动粘贴正文后总结。</h1>
+        <h1>粘贴正文，一键总结。</h1>
         <p class="hero-description">
-          最推荐的用法仍然是直接粘贴博客正文、摘要或笔记内容，再交给 LongCat 总结。
-          直接粘贴正文即可使用。
+          登录后输入文章内容，快速提炼重点。
         </p>
       </div>
 
@@ -128,19 +127,10 @@
           <div class="summary-output">
             <el-empty
               v-if="!summaryResult"
-              description="先在左侧输入正文内容，或抓取正文，再点击“开始 LongCat 总结”即可。"
+              description="先在左侧输入正文内容，再点击“开始 LongCat 总结”即可。"
             />
 
             <template v-else>
-              <el-alert
-                v-if="usedFallback"
-                title="LongCat 当前不可用或尚未配置，已自动切换为本地演示总结。"
-                class="panel-note-alert"
-                type="info"
-                :closable="false"
-                show-icon
-              />
-
               <div class="summary-card">
                 <pre>{{ summaryResult }}</pre>
               </div>
@@ -153,7 +143,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ElMessage } from 'element-plus'
 import { useRoute } from 'vue-router'
@@ -173,16 +163,9 @@ const sourceUrl = ref('')
 const summaryStyle = ref('concise')
 const summaryResult = ref('')
 const loading = ref(false)
-const usedFallback = ref(false)
 
 const runtimeInfo = getAiRuntimeInfo()
-const runtimeAlert = computed(() => {
-  if (runtimeInfo.mode === 'local') {
-    return '你可以先体验页面流程，后续把 LongCat API Key 配进去即可切换到真实总结。'
-  }
-
-  return '当前页面会优先调用 LongCat 平台的 OpenAI 兼容接口来生成文章总结。'
-})
+const runtimeAlert = '登录后选择总结风格，输入正文即可生成摘要。'
 
 function fillFromPost(post) {
   if (!post) {
@@ -209,7 +192,6 @@ function handleReset() {
   articleContent.value = ''
   sourceUrl.value = ''
   summaryResult.value = ''
-  usedFallback.value = false
 }
 
 
@@ -221,15 +203,19 @@ async function handleSummarize() {
 
   loading.value = true
 
-  const result = await summarizeBlogArticle({
-    title: articleTitle.value.trim(),
-    content: articleContent.value.trim(),
-    style: summaryStyle.value
-  })
-
-  summaryResult.value = String(result.summary || "").replace(/\\\\n/g, "`n")
-  usedFallback.value = result.fallback
-  loading.value = false
+  summaryResult.value = ''
+  try {
+    const result = await summarizeBlogArticle({
+      title: articleTitle.value.trim(),
+      content: articleContent.value.trim(),
+      style: summaryStyle.value
+    })
+    summaryResult.value = result.summary
+  } catch {
+    // 请求层已展示错误提示。
+  } finally {
+    loading.value = false
+  }
 }
 
 onMounted(async () => {

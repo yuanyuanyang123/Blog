@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
@@ -13,6 +13,9 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    longcat_model: str = "LongCat-2.5"
+    longcat_api_key: SecretStr = SecretStr("")
 
     app_name: str = "个人博客 FastAPI 服务"
     environment: str = "development"
