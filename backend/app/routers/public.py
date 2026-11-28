@@ -91,9 +91,9 @@ def add_post_view(slug: str, db: Session = Depends(get_db)):
 @router.get("/projects")
 def list_projects(response: Response, db: Session = Depends(get_db)):
     rows = db.scalars(
-        select(Project).where(Project.published.is_(True)).order_by(Project.featured.desc(), Project.id.desc())
+        select(Project).where(Project.published.is_(True)).order_by(Project.sort_no.asc(), Project.id.desc())
     ).all()
-    response.headers["Cache-Control"] = "public, max-age=30"
+    response.headers["Cache-Control"] = "no-store"
     return ok([ProjectOutput.model_validate(row).model_dump(by_alias=True, mode="json") for row in rows])
 
 

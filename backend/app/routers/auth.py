@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/v1/auth")
 class Credentials(BaseModel):
     model_config = ConfigDict(extra="forbid")
     username: str = Field(pattern=r"^[a-zA-Z0-9_]{3,32}$")
-    password: str = Field(min_length=10, max_length=128)
+    password: str = Field(min_length=6, max_length=128)
 
 def profile(user):
     return {"id": user.id, "username": user.username, "role": user.role}
@@ -26,7 +26,7 @@ class AccountUpdate(BaseModel):
     model_config = ConfigDict(extra='forbid')
     username: str = Field(pattern=r'^[a-zA-Z0-9_]{3,32}$')
     current_password: str = Field(min_length=1, max_length=128)
-    new_password: str | None = Field(default=None, min_length=10, max_length=128)
+    new_password: str | None = Field(default=None, min_length=6, max_length=128)
 
 
 @router.put('/account')

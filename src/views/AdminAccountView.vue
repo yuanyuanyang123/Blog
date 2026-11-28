@@ -21,7 +21,7 @@ async function save() {
   if (busy.value) return
   if (!/^[a-zA-Z0-9_]{3,32}$/.test(form.username)) return ElMessage.error('用户名须为 3～32 位字母、数字或下划线')
   if (!form.current_password) return ElMessage.error('请输入当前密码')
-  if (form.new_password && (form.new_password.length < 10 || form.new_password.length > 128)) return ElMessage.error('新密码须为 10～128 个字符')
+  if (form.new_password && (form.new_password.length < 6 || form.new_password.length > 128)) return ElMessage.error('新密码须为 6～128 个字符')
   if (form.new_password !== confirm.value) return ElMessage.error('两次新密码不一致')
   busy.value = true
   try {

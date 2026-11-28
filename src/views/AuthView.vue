@@ -6,7 +6,7 @@
       <label for="username">用户名</label>
       <input id="username" v-model="username" required pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" placeholder="3～32位英文、数字或下划线" />
       <label for="password">密码</label>
-      <input id="password" v-model="password" type="password" required minlength="10" maxlength="128" :autocomplete="registering ? 'new-password' : 'current-password'" placeholder="10～128个字符" />
+      <input id="password" v-model="password" type="password" required minlength="6" maxlength="128" :autocomplete="registering ? 'new-password' : 'current-password'" placeholder="6～128个字符" />
       <template v-if="registering"><label for="confirm">确认密码</label><input id="confirm" v-model="confirm" type="password" required autocomplete="new-password" /></template>
       <button :disabled="busy" type="submit">{{ busy ? '正在处理…' : registering ? '注册' : '登录' }}</button>
       <button type="button" :disabled="busy" @click="registering = !registering; password = ''; confirm = ''">{{ registering ? '已有账号，去登录' : '没有账号，去注册' }}</button>

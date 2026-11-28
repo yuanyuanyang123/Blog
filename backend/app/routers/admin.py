@@ -1,14 +1,14 @@
 from datetime import datetime
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..core.database import get_db
 from ..core.responses import ok
 from ..models import Post, PostStatus, Project, Skill
-from ..schemas import PostOutput, PostPayload, ProjectOutput, ProjectPayload, SkillOutput, SkillPayload
+from ..schemas import PostOutput, PostPayload, ProjectOutput, ProjectPayload, ProjectOrder, SkillOutput, SkillPayload
 
 from ..core.auth import require_admin
 
@@ -89,14 +89,28 @@ def delete_post(post_id: int, db: Session = Depends(get_db)):
 
 @router.get("/projects")
 def list_projects(db: Session = Depends(get_db)):
-    rows = db.scalars(select(Project).order_by(Project.id.desc())).all()
+    rows = db.scalars(select(Project).order_by(Project.sort_no.asc(), Project.id.desc())).all()
     return ok([ProjectOutput.model_validate(row).model_dump(by_alias=True, mode="json") for row in rows])
 
 
 @router.post("/projects")
 def create_project(payload: ProjectPayload, db: Session = Depends(get_db)):
-    project = save(db, Project(**payload.model_dump()))
+    last = db.scalar(select(func.max(Project.sort_no)))
+    project = save(db, Project(**payload.model_dump(), sort_no=(last or 0) + 1))
     return ok(ProjectOutput.model_validate(project).model_dump(by_alias=True, mode="json"))
+
+
+@router.put("/projects/order")
+def reorder_projects(payload: ProjectOrder, db: Session = Depends(get_db)):
+    rows = db.scalars(select(Project).with_for_update()).all()
+    if len(payload.ids) != len(set(payload.ids)) or set(payload.ids) != {row.id for row in rows}:
+        db.rollback()
+        raise ValueError("项目列表已变化，请刷新后重新排序")
+    positions = {item_id: index for index, item_id in enumerate(payload.ids)}
+    for row in rows:
+        row.sort_no = positions[row.id]
+    db.commit()
+    return ok(message="项目顺序已保存")
 
 
 @router.put("/projects/{project_id}")

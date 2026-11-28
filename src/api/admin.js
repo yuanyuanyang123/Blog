@@ -14,3 +14,5 @@ export const listAdminSkills = () => request.get('/admin/skills')
 export const createSkill = (data) => request.post('/admin/skills', data)
 export const updateSkill = (id, data) => request.put(`/admin/skills/${id}`, data)
 export const deleteSkill = (id) => request.delete(`/admin/skills/${id}`)
+
+export const reorderProjects = (ids) => request.put('/admin/projects/order', { ids })

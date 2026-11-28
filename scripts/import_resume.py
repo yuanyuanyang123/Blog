@@ -22,8 +22,8 @@ with SessionLocal() as db:
         for key in ('name', 'slug', 'summary', 'content'):
             setattr(row, key, item[key])
         row.tech_stack = item['techStack']
-        row.start_date = date.fromisoformat(item['startDate'])
-        row.end_date = date.fromisoformat(item['endDate'])
+        row.start_date = date.fromisoformat(item['startDate']) if item.get('startDate') else None
+        row.end_date = date.fromisoformat(item['endDate']) if item.get('endDate') else None
         row.published = True
         row.featured = True
     for index, item in enumerate(data['skills']):
@@ -36,4 +36,4 @@ with SessionLocal() as db:
         row.sort_no = index
         row.published = True
     db.commit()
-    print('已同步简历项目 3 项、专业技能 10 项。')
+    print(f"已同步简历项目 {len(data['projects'])} 项、专业技能 {len(data['skills'])} 项。")

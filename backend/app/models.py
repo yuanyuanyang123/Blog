@@ -36,6 +36,8 @@ class Post(Base):
 class Project(Base):
     __tablename__ = "projects"
 
+    sort_no: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     content: Mapped[str | None] = mapped_column(Text)
     cover_url: Mapped[str | None] = mapped_column(String(255))

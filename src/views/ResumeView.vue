@@ -88,13 +88,13 @@ onMounted(async () => {
 .skills-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 24px; }
 .skills-heading h2 { margin: 0; font-size: 26px; }
 .skills-heading > p { margin: 0; font-size: 14px; color: #947f71; }
-.resume-skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.resume-skill { min-width: 0; padding: 24px; background: #fff; border: 1px solid #eee2d7; border-radius: 16px; }
-.skill-topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+.resume-skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.resume-skill { min-width: 0; padding: 14px 18px; background: #fff; border: 1px solid #eee2d7; border-radius: 16px; }
+.skill-topline { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 6px; }
 .skill-number { font-size: 13px; font-weight: 600; color: #b7977b; font-variant-numeric: tabular-nums; }
 .skill-category { max-width: 85%; padding: 4px 10px; border-radius: 6px; background: #f7eee4; color: #946341; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-.resume-skill h3 { margin: 0 0 10px; font-size: 18px; line-height: 1.6; overflow-wrap: anywhere; }
-.resume-skill p { margin: 0; color: #806f63; font-size: 14px; line-height: 1.9; overflow-wrap: anywhere; }
+.resume-skill h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.resume-skill p { margin: 0; color: #806f63; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
 .skills-notice { color: #946341; font-size: 14px; }
 @media (max-width: 800px) {
   .resume-facts { grid-template-columns: 1fr; gap: 12px; }
@@ -111,7 +111,7 @@ onMounted(async () => {
   .resume-heading { gap: 12px; }
   .resume-mark { width: 44px; height: 44px; border-radius: 12px; }
   .skills-heading { align-items: start; flex-direction: column; }
-  .resume-skill { padding: 20px; }
+  .resume-skill { padding: 14px; }
   .resume-page { gap: 18px; }
 }
 </style>

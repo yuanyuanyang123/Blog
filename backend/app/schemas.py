@@ -54,7 +54,12 @@ class ProjectPayload(ApiModel):
     published: bool = True
 
 
+class ProjectOrder(ApiModel):
+    ids: list[int] = Field(min_length=1, max_length=10000)
+
+
 class ProjectOutput(ProjectPayload):
+    sort_no: int = 0
     id: int
 
 

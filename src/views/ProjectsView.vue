@@ -10,7 +10,7 @@
               </span>
               <span>项目经历</span>
             </h1>
-            <p class="section-subtitle">医疗信息化与 AI 应用项目实践</p>
+            <p class="section-subtitle">医疗信息化、教育与社区应用实践</p>
           </div>
           <el-tag class="soft-tag">Projects</el-tag>
         </div>
@@ -33,7 +33,7 @@
               <SiteIcon name="skills" :size="14" />
               <span>{{ project.techStack }}</span>
             </span>
-            <span class="meta-chip">
+            <span v-if="project.startDate || project.endDate" class="meta-chip">
               <SiteIcon name="compass" :size="14" />
               <span>{{ project.startDate?.slice(0, 7) || '未填写' }} — {{ project.endDate?.slice(0, 7) || '至今' }}</span>
             </span>

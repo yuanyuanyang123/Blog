@@ -42,7 +42,16 @@
       </el-tab-pane>
 
       <el-tab-pane label="项目管理" name="projects">
-        <el-table :data="projects" v-loading="loading" empty-text="暂无项目">
+        <p class="sort-hint" role="status">{{ ordering ? '正在保存顺序…' : '拖动左侧手柄调整顺序，松开后自动保存；也可使用上下箭头。' }}</p>
+        <el-table :data="projects" row-key="id" v-loading="loading || ordering" empty-text="暂无项目" @dragover.prevent @drop.prevent="dropProject">
+          <el-table-column label="排序" width="130">
+            <template #default="{ row, $index }">
+              <button class="drag-handle" :draggable="!ordering" :disabled="ordering" :aria-label="`拖动排序：${row.name}`" @dragstart="startDrag($event, row.id)" @dragend="draggedId = null">⠿</button>
+              <span>{{ $index + 1 }}</span>
+              <button class="order-arrow" :disabled="ordering || $index === 0" :aria-label="`上移：${row.name}`" @click="moveProject($index, $index - 1)">↑</button>
+              <button class="order-arrow" :disabled="ordering || $index === projects.length - 1" :aria-label="`下移：${row.name}`" @click="moveProject($index, $index + 1)">↓</button>
+            </template>
+          </el-table-column>
           <el-table-column prop="name" label="项目名称" min-width="180" />
           <el-table-column prop="techStack" label="技术栈" min-width="220" show-overflow-tooltip />
           <el-table-column label="展示状态" width="110"><template #default="{ row }"><el-tag :type="row.published ? 'success' : 'info'">{{ row.published ? '公开' : '隐藏' }}</el-tag></template></el-table-column>
@@ -101,6 +110,37 @@ import * as api from '@/api/admin'
 const props = defineProps({ section: { type: String, default: 'posts' } })
 const active=ref(props.section), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
 const posts=ref([]), projects=ref([]), skills=ref([])
+const ordering = ref(false)
+const draggedId = ref(null)
+function startDrag(event, id) {
+  if (ordering.value) { event.preventDefault(); return }
+  draggedId.value = id
+  event.dataTransfer.effectAllowed = 'move'
+  event.dataTransfer.setData('text/plain', String(id))
+}
+function dropProject(event) {
+  if (ordering.value || draggedId.value === null) return
+  const row = event.target.closest('tr.el-table__row')
+  if (!row) return
+  const target = Array.from(row.parentElement.children).indexOf(row)
+  const source = projects.value.findIndex(item => item.id === draggedId.value)
+  draggedId.value = null
+  moveProject(source, target)
+}
+async function moveProject(from, to) {
+  if (ordering.value || from < 0 || to < 0 || to >= projects.value.length || from === to) return
+  const previous = [...projects.value]
+  const next = [...previous]
+  next.splice(to, 0, next.splice(from, 1)[0])
+  projects.value = next
+  ordering.value = true
+  try {
+    await api.reorderProjects(next.map(item => item.id))
+    ElMessage.success('项目顺序已保存')
+  } catch {
+    projects.value = previous
+  } finally { ordering.value = false }
+}
 const postKeyword = ref('')
 const filteredPosts = computed(() => {
   const keyword = postKeyword.value.trim().toLocaleLowerCase()
@@ -140,6 +180,11 @@ onMounted(loadAll)
 </script>
 
 <style scoped>
+.sort-hint{font-size:13px;color:#806f63;margin:12px 0}
+.drag-handle,.order-arrow{background:transparent;border:0;padding:5px;color:#96603d;cursor:pointer}
+.drag-handle{cursor:grab;font-size:22px;vertical-align:middle}.drag-handle:active{cursor:grabbing}
+.order-arrow:disabled{opacity:.3;cursor:default}
+
 .admin-search{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0}.admin-search .el-input{flex:1;min-width:200px;max-width:500px}.admin-search span{color:#657d8f;font-size:14px}
 .admin-tabs :deep(.el-tabs__header){display:none}
 
