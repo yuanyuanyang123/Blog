@@ -9,7 +9,7 @@
         </g>
       </svg>
       <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="scene-core"><span>缘缘</span><small>把技术连接成作品</small><i class="core-ring" aria-hidden="true"></i></div>
+      <div class="scene-core"><span>星图</span><small>把技术连接成作品</small><i class="core-ring" aria-hidden="true"></i></div>
       <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
       <button v-for="(tech, index) in technologies" :key="tech.name" type="button" :aria-pressed="selected === index" @click="selected = index" class="floating-tech" :class="[`node-${index}`, { chosen: selected === index }]" :style="{ '--accent': tech.color, '--delay': `${index * -0.7}s` }">
         <span class="tech-symbol">{{ tech.symbol }}</span><span>{{ tech.name }}</span>

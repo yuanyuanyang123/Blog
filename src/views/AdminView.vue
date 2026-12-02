@@ -71,13 +71,13 @@
       </el-tab-pane>
     </el-tabs>
 
-    <el-dialog v-model="dialogVisible" :title="`${editingId ? '编辑' : '新建'}${activeLabel}`" width="min(720px, 92vw)" destroy-on-close>
+    <el-dialog v-model="dialogVisible" :title="`${editingId ? '编辑' : '新建'}${activeLabel}`" :width="active === 'posts' ? 'min(1200px, 96vw)' : 'min(720px, 92vw)'" destroy-on-close>
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <template v-if="active === 'posts'">
           <div class="form-grid"><el-form-item label="文章标题" prop="title"><el-input v-model="form.title" /></el-form-item><el-form-item label="文章标识" prop="slug"><el-input v-model="form.slug" placeholder="例如 fastapi-guide" /></el-form-item></div>
           <div class="form-grid"><el-form-item label="分类"><el-input v-model="form.category" /></el-form-item><el-form-item label="标签"><el-input v-model="form.tags" placeholder="Python,FastAPI,MySQL" /></el-form-item></div>
           <el-form-item label="摘要"><el-input v-model="form.summary" type="textarea" :rows="3" /></el-form-item>
-          <el-form-item label="Markdown 正文"><el-input v-model="form.contentMd" type="textarea" :rows="9" /></el-form-item>
+          <el-form-item label="Markdown 正文"><MarkdownEditor v-model="form.contentMd" @imported="onMarkdownImported" /></el-form-item>
           <el-checkbox v-model="form.featured">设为精选文章</el-checkbox>
         </template>
         <template v-else-if="active === 'projects'">
@@ -106,6 +106,11 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import * as api from '@/api/admin'
+import MarkdownEditor from '@/components/MarkdownEditor.vue'
+function onMarkdownImported(document) {
+  if (!form.title) form.title = document.title.slice(0, 120)
+  if (!form.slug) form.slug = `article-${Date.now()}`
+}
 
 const props = defineProps({ section: { type: String, default: 'posts' } })
 const active=ref(props.section), loading=ref(false), saving=ref(false), dialogVisible=ref(false), editingId=ref(null), formRef=ref()
@@ -161,6 +166,7 @@ function openCreate(){editingId.value=null;resetForm();dialogVisible.value=true}
 function openEdit(row){editingId.value=row.id;resetForm(row);dialogVisible.value=true}
 async function save(publish=false){
   if(saving.value)return
+  if(active.value === 'posts' && new TextEncoder().encode(form.contentMd || '').length > 60 * 1024) return ElMessage.warning('正文超过 60 KB，请拆分为多篇文章后保存')
   await formRef.value.validate()
   saving.value=true
   try{
