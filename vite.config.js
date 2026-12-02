@@ -12,6 +12,10 @@ export default defineConfig({
             return
           }
 
+          if (id.replaceAll('\\', '/').includes('/node_modules/three/')) {
+            return 'three-graphics'
+          }
+
           if (id.includes('element-plus')) {
             return 'element-plus'
           }

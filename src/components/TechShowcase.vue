@@ -1,20 +1,14 @@
 <template>
   <aside class="tech-showcase" aria-label="个人技术栈展示">
-    <header class="showcase-heading"><span class="eyebrow">我的技术星图</span><span class="small-note">点击节点 · 探索技术</span></header>
-    <div class="tech-scene">
-      <svg class="circuit-map" viewBox="0 0 480 310" preserveAspectRatio="none" aria-hidden="true">
-        <g v-for="(path, index) in connections" :key="index" :class="{ illuminated: selected === index }" :style="{ color: technologies[index].color }">
-          <path :d="path" class="circuit-line" />
-          <path :d="path" class="circuit-signal" :style="{ animationDelay: `${index * -0.6}s` }" />
-        </g>
-      </svg>
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="scene-core"><span>星图</span><small>把技术连接成作品</small><i class="core-ring" aria-hidden="true"></i></div>
-      <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
-      <button v-for="(tech, index) in technologies" :key="tech.name" type="button" :aria-pressed="selected === index" @click="selected = index" class="floating-tech" :class="[`node-${index}`, { chosen: selected === index }]" :style="{ '--accent': tech.color, '--delay': `${index * -0.7}s` }">
+    <header class="showcase-heading"><span class="eyebrow">我的技术星图</span><span class="small-note">旋转展示 · 悬停暂停</span></header>
+    <div class="tech-scene" @pointerenter="hovered = true" @pointerleave="hovered = false" @focusin="focused = true" @focusout="focused = false">
+      <ParticleGlobe :accent="current.color" :paused="hovered || focused || paused" @rotation="rotation = $event" />
+      <div class="globe-label"><span>技术星图</span><small>连接想法 · 构建作品</small></div>
+      <button v-for="(tech, index) in technologies" :key="tech.name" type="button" :aria-pressed="selected === index" @click="selected = index" class="floating-tech" :class="[`node-${index}`, { chosen: selected === index }]" :style="nodeStyle(index, tech.color)">
         <span class="tech-symbol">{{ tech.symbol }}</span><span>{{ tech.name }}</span>
       </button>
     </div>
+    <button type="button" class="rotation-toggle" :aria-pressed="paused" @click="paused = !paused">{{ paused ? '继续旋转' : '暂停旋转' }}</button>
     <div class="showcase-caption"><h2>从界面交互，到服务与数据</h2></div>
     <div class="tech-selector" aria-label="选择技术了解应用方向">
       <button v-for="(tech, index) in technologies" :key="tech.name" type="button" :aria-pressed="selected === index" :class="{ active: selected === index }" @click="selected = index">{{ tech.name }}</button>
@@ -26,16 +20,22 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import ParticleGlobe from './ParticleGlobe.vue'
 
 const selected = ref(0)
-const connections = [
-  'M240 155 L180 155 L180 48 L110 48',
-  'M240 155 L310 155 L310 52 L370 52',
-  'M240 155 L62 155',
-  'M240 155 L420 155',
-  'M240 155 L180 155 L180 266 L100 266',
-  'M240 155 L310 155 L310 266 L375 266',
-]
+const rotation = ref(0), hovered = ref(false), focused = ref(false), paused = ref(false)
+function nodeStyle(index, color) {
+  const angle = rotation.value + index * Math.PI / 3
+  const depth = Math.cos(angle)
+  return {
+    '--accent': color,
+    left: `${50 + Math.sin(angle) * 31}%`,
+    top: `${50 + Math.cos(angle) * 27 + Math.sin(angle * 2) * 6}%`,
+    transform: `translate(-50%, -50%) scale(${.8 + (depth + 1) * .15})`,
+    opacity: .55 + (depth + 1) * .225,
+    zIndex: Math.round((depth + 1) * 10) + 2,
+  }
+}
 const technologies = [
   { name: 'Vue', symbol: 'V', color: '#39836b', label: '渐进式前端框架', description: '组件化搭建页面，让交互自然、界面易于维护。' },
   { name: 'Java', symbol: 'J', color: '#ac6242', label: '后端开发语言', description: '用面向对象的方式组织业务逻辑，构建服务。' },
@@ -75,4 +75,25 @@ const current = computed(() => technologies[selected.value])
 @keyframes signal-flow{to{stroke-dashoffset:-328}}
 @keyframes core-turn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.circuit-signal,.core-ring{animation:none}.floating-tech{transition:none}}
+
+.tech-scene{height:420px}
+.node-0{top:20px;left:10%}.node-1{top:20px;right:10%}
+.node-2{top:114px;left:0}.node-3{top:114px;right:0}
+.node-4{top:254px;bottom:auto;left:0}.node-5{top:254px;bottom:auto;right:2%}
+.node-6{bottom:20px;left:10%}.node-7{bottom:20px;right:6%}
+@media(max-width:420px){.node-0,.node-6{left:4%}.node-1,.node-7{right:4%}.scene-core{width:104px;height:104px}.scene-core small{font-size:9px}}
+
+.tech-scene{height:370px}
+.globe-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;text-shadow:0 2px 12px #fff4e1}
+.globe-label span{display:block;font-size:24px;font-weight:800;color:#79492e}.globe-label small{display:block;margin-top:8px;font-size:10px;color:#795b44}
+.node-0{top:15px;left:5%}.node-1{top:15px;right:5%}
+.node-2{top:155px;left:0}.node-3{top:155px;right:0}
+.node-4{top:auto;bottom:12px;left:0}.node-5{top:auto;bottom:12px;right:4%}
+@media(max-width:420px){.globe-label span{font-size:19px}.node-2,.node-3{font-size:9px;padding:8px 5px;gap:4px}}
+
+.tech-scene .floating-tech{right:auto;bottom:auto;animation:none;white-space:nowrap;will-change:transform;max-width:48%;padding:9px 10px;gap:6px;font-size:11px}
+.globe-label{z-index:1}
+.rotation-toggle{align-self:center;background:#fff4e5;border:1px solid #c49d7b;color:#795138;border-radius:20px;padding:6px 14px;margin:0 0 16px;cursor:pointer;font:inherit;font-size:12px}
+.rotation-toggle:focus-visible{outline:2px solid #976346;outline-offset:3px}
+@media(max-width:420px){.tech-scene .floating-tech{font-size:10px;padding:8px 6px;gap:4px}.tech-scene .tech-symbol{min-width:22px;font-size:11px}}
 </style>
