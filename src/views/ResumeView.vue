@@ -18,7 +18,7 @@
         <router-link to="/projects">查看项目经历 <span aria-hidden="true">↗</span></router-link>
       </div>
       </div>
-      <img class="resume-photo" :src="resumePhoto" alt="个人简历证件照" width="250" height="336" />
+      <img class="resume-photo" :src="resumePhoto" alt="个人简历证件照" width="448" height="556" />
     </header>
 
     <section id="skills" class="resume-skills" aria-labelledby="skills-title">
@@ -53,7 +53,6 @@ const loading = ref(true)
 const failed = ref(false)
 const profileItems = computed(() => [
   { label: '教育背景', icon: 'education', value: site.education },
-  { label: '求职方向', icon: 'target', value: site.direction },
   { label: '个人优势', icon: 'spark', value: site.strengths }
 ])
 onMounted(async () => {

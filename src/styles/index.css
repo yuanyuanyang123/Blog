@@ -5,10 +5,11 @@
   --bg-tertiary: #ead7c3;
   --panel-soft: rgba(255, 250, 243, 0.72);
   --panel-strong: rgba(255, 248, 240, 0.9);
-  --panel-dark: rgba(61, 35, 24, 0.9);
+  --panel-dark: #855a43;
+  --surface-brown: radial-gradient(circle at top left, rgba(255, 228, 201, 0.22), transparent 36%), radial-gradient(circle at bottom right, rgba(235, 174, 121, 0.18), transparent 32%), linear-gradient(160deg, rgba(145, 94, 68, 0.94), rgba(108, 68, 49, 0.96));
   --brand-primary: #bb6a38;
   --brand-secondary: #7f4329;
-  --brand-deep: #4f2b1c;
+  --brand-deep: #79513d;
   --brand-soft: #f4d9ba;
   --text-primary: #2d2019;
   --text-secondary: #776257;

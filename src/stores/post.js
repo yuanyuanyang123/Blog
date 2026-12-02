@@ -217,7 +217,7 @@ export const usePostStore = defineStore('post', {
     profile: {
       name: '缘缘',
       role: '前端开发者',
-      intro: '求职意向:前端开发|随时到岗',
+      intro: '记录技术与生活',
       year:'2年前端经验',
       star:'Vue工程化与业务',
       city: '北京',

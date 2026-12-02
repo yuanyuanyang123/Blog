@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus'
 import { site, loadSite } from '@/stores/site'
 import request from '@/utils/request'
 const form = reactive({}), loading = ref(true), saving = ref(false), failed = ref(false)
-const fields = [{key:'githubUrl',label:'首页 GitHub 地址',max:500},{key:'otherProjectLabel',label:'首页其他项目链接名称',max:40},{key:'otherProjectUrl',label:'其他项目网址（留空进入本站项目页）',max:500},{ key:'siteName',label:'站点名称',max:60 },{key:'subtitle',label:'站点副标题',max:160},{key:'availability',label:'首页状态文案',max:120},{key:'heroTitle',label:'首页主标题',max:100},{key:'introduction',label:'个人介绍',max:2000,long:true},{key:'education',label:'教育背景',max:1000,long:true},{key:'direction',label:'求职方向',max:1000,long:true},{key:'strengths',label:'个人特点',max:2000,long:true}]
+const fields = [{key:'githubUrl',label:'首页 GitHub 地址',max:500},{key:'otherProjectLabel',label:'首页其他项目链接名称',max:40},{key:'otherProjectUrl',label:'其他项目网址（留空进入本站项目页）',max:500},{ key:'siteName',label:'站点名称',max:60 },{key:'subtitle',label:'站点副标题',max:160},{key:'heroTitle',label:'首页主标题',max:100},{key:'introduction',label:'个人介绍',max:2000,long:true},{key:'education',label:'教育背景',max:1000,long:true},{key:'strengths',label:'个人特点',max:2000,long:true}]
 async function load(){ loading.value=true; failed.value=false; try{await loadSite(); Object.assign(form,site)}catch{failed.value=true}finally{loading.value=false} }
 async function save(){if(saving.value||loading.value||failed.value)return; if(!form.siteName?.trim())return ElMessage.error('请输入站点名称'); saving.value=true;try{Object.assign(site,await request.put('/admin/site',form));ElMessage.success('前台内容已更新')}catch{}finally{saving.value=false}}
 onMounted(load)
